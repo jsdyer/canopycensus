@@ -1,16 +1,55 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "canopycensus",
+  "title": "Canopy Census",
+  "description": "Find public trees by street or neighbourhood and compare recorded species in Canadian municipal inventories.",
+  "category": "places",
+  "tags": [
+    "public trees",
+    "urban forestry",
+    "street trees",
+    "municipal inventories"
+  ],
+  "icon": "map",
+  "url": "/canopycensus/",
+  "source": "https://github.com/jsdyer/canopycensus",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
-  }
+    "mode": "snapshot",
+    "detail": "Municipal public-tree inventories from Vancouver, Montréal and Halifax, aggregated by street, reporting area and recorded species.",
+    "cadence": "Monthly",
+    "probes": [
+      {
+        "label": "Snapshot checked",
+        "url": "https://coolcode.ca/canopycensus/data/index.json",
+        "path": [
+          "checked_at"
+        ],
+        "count_at": {
+          "path": [
+            "count"
+          ],
+          "unit": "tree inventory records"
+        }
+      }
+    ]
+  },
+  "result_directory": {
+    "path": "results/",
+    "title": "Public-tree inventory examples"
+  },
+  "use_cases": [
+    {
+      "title": "Kwanzan cherry trees in Dunbar-Southlands",
+      "path": "results/kwanzan-cherries-dunbar-southlands/"
+    },
+    {
+      "title": "Where Montréal records its maple trees",
+      "path": "results/montreal-maple-trees/"
+    },
+    {
+      "title": "Oak trees in Halifax’s public inventory",
+      "path": "results/halifax-oak-trees/"
+    }
+  ]
 }

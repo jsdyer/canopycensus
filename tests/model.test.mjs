@@ -1,21 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
+import {search, options} from '../web/model.mjs';
+const data = {areas:['Est','Ouest'],streets:['Duclos','Elm'],species:[['Maple','Acer','Érable'],['Oak','Quercus','Chêne']],rows:[[0,0,0,7,2,1995,2000],[0,1,1,3,0,null,null],[1,1,0,5,0,null,null]]};
+test('arbitrary accented species uses the selected area denominator and preserves missing years',()=>{
+  assert.deepEqual(options(data),['Est','Ouest']);
+  const report=search(data,'erable','Est');
+  assert.match(report.summary,/70.0% of 10/);
+  assert.equal(report.cells[0][4],'1995–2000 (2 dated)');
+  assert.equal(search(data,'Quercus','').cells[0][4],'Unreported');
+  assert.equal(search(data,'missing','').cells.length,0);
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
-});
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });

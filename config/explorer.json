@@ -1,0 +1,65 @@
+{
+  "cities": {
+    "vancouver": {
+      "name": "Vancouver",
+      "publisher": "City of Vancouver",
+      "source": "https://opendata.vancouver.ca/explore/dataset/public-trees/",
+      "licence": "https://opendata.vancouver.ca/pages/licence/",
+      "scope": "Public trees in Vancouver’s municipal inventory. Addresses are grouped by street, and this release does not include planting dates."
+    },
+    "montreal": {
+      "name": "Montréal",
+      "publisher": "Ville de Montréal",
+      "source": "https://donnees.montreal.ca/dataset/arbres",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "scope": "Street and off-street records from boroughs in the city’s consolidated inventory. Separately published borough files are outside this capture. Park names stand in for missing streets where available."
+    },
+    "halifax": {
+      "name": "Halifax",
+      "publisher": "Halifax Regional Municipality",
+      "source": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/Public_Trees/FeatureServer/0",
+      "licence": "https://www.halifax.ca/home/open-data/open-data-licence",
+      "scope": "Only installed trees owned by Halifax Regional Municipality. The source provides a street or location, with no neighbourhood field. Planting-year confidence varies by record."
+    }
+  },
+  "examples": [
+    {
+      "slug": "kwanzan-cherries-dunbar-southlands",
+      "city": "vancouver",
+      "area": "Dunbar-Southlands",
+      "q": "Kwanzan",
+      "title": "Kwanzan cherry trees in Dunbar-Southlands",
+      "description": "Find the streets where Vancouver records Kwanzan flowering cherries in Dunbar-Southlands."
+    },
+    {
+      "slug": "montreal-maple-trees",
+      "city": "montreal",
+      "area": "",
+      "q": "Acer",
+      "title": "Where Montréal records its maple trees",
+      "description": "Explore recorded maples in Montréal’s consolidated public-tree inventory by street, park and borough."
+    },
+    {
+      "slug": "halifax-oak-trees",
+      "city": "halifax",
+      "area": "",
+      "q": "Quercus",
+      "title": "Oak trees in Halifax’s public inventory",
+      "description": "Find Halifax streets with municipally owned oaks and check where the inventory records planting years."
+    }
+  ],
+  "related": [
+    [
+      "Plant Atlas",
+      "/plantatlas/"
+    ],
+    [
+      "Bike Counts",
+      "/bikecounts/"
+    ],
+    [
+      "Reading provincial records with different coverage",
+      "/field-notes/provincial-records-without-false-equivalence/"
+    ]
+  ]
+}
