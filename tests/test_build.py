@@ -1,3 +1,4 @@
+import gzip
 import json
 from pathlib import Path
 import sys
@@ -29,6 +30,8 @@ class BuildTests(unittest.TestCase):
         index=json.loads((ROOT/'web/data/index.json').read_text())
         self.assertEqual(index['count'],sum(info['count'] for info in index['cities'].values()))
         for city,info in index['cities'].items():
-            data=json.loads((ROOT/'web/data'/(city+'.json')).read_text())
+            path=ROOT/'web/data'/(city+'.json')
+            data=json.loads(path.read_bytes() if path.exists() else gzip.decompress(path.with_suffix('.json.gz').read_bytes()))
+            self.assertEqual(info['count'], sum(row[3] for row in data['rows']))
             self.assertTrue(data['rows'])
             self.assertGreater(info['count'],0)

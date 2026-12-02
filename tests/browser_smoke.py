@@ -43,11 +43,21 @@ def main():
                 page.get_by_role('button',name='Search',exact=True).click()
                 page.wait_for_selector('#records tr')
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                page.select_option('#fruit-filter','yes')
+                assert 'fruit=yes' in page.url
+                page.select_option('#extra','Chappelle')
+                assert 'Chappelle' in page.locator('#summary').inner_text()
+                assert 'Yes' in page.locator('#records tr').first.inner_text()
+                assert 'Edmonton' in page.locator('#genus-results').inner_text()
+                page.reload()
+                page.wait_for_function("document.querySelector('#extra').value === 'Chappelle'")
+                assert page.locator('#fruit-filter').input_value()=='yes'
                 page.screenshot(path=screenshots/'mobile.png')
                 saved=browser.new_context(java_script_enabled=False).new_page()
                 saved.goto(url+'results/'+examples[-1]['slug']+'/')
                 assert saved.locator('#records tr').count()>0
                 assert saved.locator('h1').inner_text()==examples[-1]['title']
+                assert 'Chappelle' in saved.locator('table').last.inner_text()
                 assert not errors,errors
                 browser.close()
         finally:

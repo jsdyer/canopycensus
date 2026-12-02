@@ -1,7 +1,7 @@
 {
   "id": "canopycensus",
   "title": "Canopy Census",
-  "description": "Find public trees by street or neighbourhood and compare recorded species in Canadian municipal inventories.",
+  "description": "Search public-tree inventories in four Canadian cities and compare species, neighbourhoods and Edmonton’s edible-fruit records.",
   "category": "places",
   "tags": [
     "public trees",
@@ -16,7 +16,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Municipal public-tree inventories from Vancouver, Montréal and Halifax, aggregated by street, reporting area and recorded species.",
+    "detail": "Municipal inventories from Vancouver, Edmonton, Montréal and Halifax. Edmonton supplies the edible-fruit flag and recorded fruit types.",
     "cadence": "Monthly",
     "probes": [
       {
@@ -50,6 +50,10 @@
     {
       "title": "Oak trees in Halifax’s public inventory",
       "path": "results/halifax-oak-trees/"
+    },
+    {
+      "title": "Where Edmonton records edible-fruit trees",
+      "path": "results/edmonton-edible-fruit-trees/"
     }
   ]
 }

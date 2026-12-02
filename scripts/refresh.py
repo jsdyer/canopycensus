@@ -1,5 +1,6 @@
 """Aggregate the cities' public inventory rows without publishing civic numbers."""
 import csv
+import gzip
 from collections import defaultdict
 from datetime import date
 import json
@@ -8,6 +9,7 @@ import re
 import tempfile
 
 from network import arcgis_rows, download
+from edmonton import edmonton_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 VAN = 'https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/public-trees/exports/csv?select=asset_id%2Caddress%2Ccommon_name%2Cgenus_name%2Cspecies_name%2Clocal_area&delimiter=%3B'
@@ -22,6 +24,9 @@ def words(value):
 
 
 def city_rows(city, temp):
+    if city == 'edmonton':
+        yield from edmonton_rows(temp)
+        return
     if city == 'halifax':
         fields = ['LOCATION', 'SP_COMM', 'SP_SCIEN', 'INSTYR', 'INSTYRCONF']
         for r in arcgis_rows(HRM, "ASSETCODE='TRE' AND ASSETSTAT='INS' AND OWNER='HRM'", fields,
@@ -41,23 +46,35 @@ def city_rows(city, temp):
                        r['Essence_latin'], r['Essence_fr'], r['Date_Plantation'])
 
 
-def aggregate(records, current_year):
+def aggregate(records, checked):
     lookups = [{}, {}, {}]
     groups = defaultdict(lambda: [0, 0, None, None])
-    for area, street, common, latin, french, raw_year in records:
+    fruits = {}
+    for area, street, common, latin, french, raw_year, *fruit in records:
         species = (words(common) or words(latin) or 'Unspecified tree', words(latin), words(french))
         values = [words(area) or 'Area unreported', words(street) or 'Street unreported', species]
         key = tuple(table.setdefault(value, len(table)) for table, value in zip(lookups, values))
+        if fruit:
+            key += (fruits.setdefault(fruit[0], len(fruits)),)
         group = groups[key]
         group[0] += 1
+        if fruit and raw_year:
+            try:
+                planted = date.fromisoformat(raw_year[:10])
+                raw_year = planted.year if planted <= checked else ''
+            except ValueError:
+                raw_year = ''
         year = str(raw_year or '')[:4]
-        if len(year) == 4 and year.isdigit() and 1600 <= int(year) <= current_year:
+        if len(year) == 4 and year.isdigit() and 1600 <= int(year) <= checked.year:
             year = int(year)
             group[1] += 1
             group[2] = min(group[2] or year, year)
             group[3] = max(group[3] or year, year)
-    return dict(zip(('areas', 'streets', 'species'), [list(table) for table in lookups]),
-                rows=[[*key,*totals] for key,totals in sorted(groups.items())])
+    data = dict(zip(('areas', 'streets', 'species'), [list(table) for table in lookups]),
+                rows=[[*key[:3], *totals, *key[3:]] for key, totals in sorted(groups.items())])
+    if fruits:
+        data['fruits'] = list(fruits)
+    return data
 
 
 def save(path, value):
@@ -72,17 +89,21 @@ def refresh():
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         temp = Path(tmp)
         for city, info in config['cities'].items():
-            report = aggregate(city_rows(city, temp), checked.year)
+            report = aggregate(city_rows(city, temp), checked)
             count = sum(r[3] for r in report['rows'])
             if count < 1000 or len(report['species']) < 10:
                 raise ValueError(f'{city}: incomplete inventory')
             save(temp / (city + '.json'), report)
-            index['cities'][city] = {**info, 'count':count}
+            if city == 'edmonton':
+                path = temp / (city + '.json')
+                path.with_suffix('.json.gz').write_bytes(gzip.compress(path.read_bytes(), mtime=0))
+            index['cities'][city] = {**info, 'count':count, 'checked_at':checked.isoformat()}
             index['count'] += count
             print(city, count, flush=True)
         save(temp / 'index.json', index)
         for name in [*config['cities'], 'index']:
-            (temp / (name + '.json')).replace(dest / (name + '.json'))
+            suffix = '.json.gz' if name == 'edmonton' else '.json'
+            (temp / (name + suffix)).replace(dest / (name + suffix))
 
 
 if __name__ == '__main__':

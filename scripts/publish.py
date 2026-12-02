@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 from urllib.parse import urlencode
+from fruit import neighbourhoods
 from genera import build_comparison
 from view import example, HEADINGS, HEADLINE, SEARCH_TITLE, LEAD, METHOD, FILTER, QUERY, PLACEHOLDER
 
@@ -13,8 +14,9 @@ def load(path):
 def link(url, label):
     return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
 
-def table(rows):
+def table(rows, fruit=False):
     headings = ''.join(f'<th scope="col">{escape(h)}</th>' for h in HEADINGS)
+    headings += '<th scope="col" id="fruit-heading"'+('' if fruit else ' hidden')+'>City edible-fruit flag</th>'
     cells = ''.join('<tr>'+''.join(f'<td>{escape(str(c))}</td>' for c in row)+'</tr>' for row in rows)
     return f'<div class="table-scroll" tabindex="0" aria-label="Scrollable results"><table><thead><tr>{headings}</tr></thead><tbody id="records">{cells}</tbody></table></div>'
 
@@ -31,10 +33,10 @@ def publish(root, stage, page, tool, render):
     if len({i['slug'] for i in examples}) != len(examples):
         raise ValueError('Duplicate saved result')
     cards = '<ul class="cards">' + ''.join('<li>'+link(home+result_path+i['slug']+'/',i['title'])+'<p>'+escape(i['description'])+'</p></li>' for i in examples)+'</ul>'
-    notes = '<section class="sources"><h2>Sources and coverage</h2><p>'+escape(METHOD)+'</p><p>Snapshot checked '+escape(index['checked_at'])+'. Searches run in your browser.</p><ul>'
+    notes = '<section class="sources"><h2>Sources and coverage</h2><p>'+escape(METHOD)+'</p><p>Oldest city check '+escape(index['checked_at'])+'. Searches run in your browser.</p><ul>'
     for info in index['cities'].values():
         date_range = ' · '+info['first']+' to '+info['last'] if 'first' in info else ''
-        notes += '<li><strong>'+escape(info['name'])+'</strong>'+escape(date_range)+'<p>'+escape(info['scope'])+'</p>'+link(info['source'],info['publisher'])+' · '+link(info['licence'],'Use terms')+'</li>'
+        notes += '<li><strong>'+escape(info['name'])+'</strong>'+escape(date_range)+'<p>'+escape(info['scope'])+' Checked '+escape(info.get('checked_at',index['checked_at']))+'.'+'</p>'+link(info['source'],info['publisher'])+' · '+link(info['licence'],'Use terms')+'</li>'
     notes += '</ul></section>'
     related = '<nav aria-label="Related reading"><h2>Related tools and field notes</h2>'+ ' · '.join(link(url,title) for title,url in config['related'])+'</nav>'
     def write(path, prefix, headline, description, content, search_title, script=False):
@@ -53,11 +55,11 @@ def publish(root, stage, page, tool, render):
     def preview(preset):
         data = load(stage/'data'/ (preset['city']+'.json'))
         summary, rows = example(data,preset)
-        return '<p id="summary" aria-live="polite">'+escape(summary)+'</p>'+table(rows)
+        return '<p id="summary" aria-live="polite">'+escape(summary)+'</p>'+table(rows, bool(data.get('fruits')))
     first = examples[0]
-    params = {k:first[k] for k in ('city','q','area') if first.get(k)}
+    params = {k:first[k] for k in ('city','q','area','fruit') if first.get(k)}
     options = ''.join(f'<option value="{escape(k)}">{escape(v["name"])}</option>' for k,v in index['cities'].items())
-    controls = '<form id="search"><label>City<select name="city" id="city">'+options+'</select></label><label>'+escape(QUERY)+'<input name="q" id="q" type="search" value="'+escape(first['q'],quote=True)+'" placeholder="'+escape(PLACEHOLDER,quote=True)+'"></label><label>'+escape(FILTER)+'<select id="extra"><option value="">All</option></select></label><button type="submit">Search</button></form>'
+    controls = '<form id="search"><label>City<select name="city" id="city">'+options+'</select></label><label>'+escape(QUERY)+'<input name="q" id="q" type="search" value="'+escape(first['q'],quote=True)+'" placeholder="'+escape(PLACEHOLDER,quote=True)+'"></label><label>'+escape(FILTER)+'<select id="extra"><option value="">All</option></select></label><label id="fruit-control" hidden>City edible-fruit flag<select id="fruit-filter"><option value="">All records</option><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unreported</option></select></label><button type="submit">Search</button></form>'
     controls += '<p id="coverage"></p>'
     output = '<section class="panel"><h2>Search the records</h2>'+controls+preview(first)+'<div id="paging" hidden><button type="button" id="prev">Previous</button><span id="range"></span><button type="button" id="next">Next</button></div></section>'
     output += '<noscript><p>The displayed example is available without JavaScript. Open a saved result for its full source notes.</p></noscript>'
@@ -67,8 +69,10 @@ def publish(root, stage, page, tool, render):
     write('', './', HEADLINE, LEAD, output, SEARCH_TITLE, True)
     write(result_path, '../', 'Saved city results', 'Explore precomputed city results from '+tool['title']+'.', cards, tool['title']+' city results')
     for item in examples:
-        params = {k:item[k] for k in ('city','q','area') if item.get(k)}
+        params = {k:item[k] for k in ('city','q','area','fruit') if item.get(k)}
         body = '<section class="panel"><h2>What the records show</h2>'+preview(item)+ '<p>'+link(home+'?'+urlencode(params),'Explore all matching records')+'</p></section>'
+        if item.get('fruit') == 'yes':
+            body += neighbourhoods(load(stage/'data'/(item['city']+'.json')), home)
         body += '<section><h2>More city results</h2>'+cards+'</section>'
         write(result_path+item['slug']+'/', '../../', item['title'], item['description'], body, item['title'])
     from xml.etree.ElementTree import Element, SubElement, ElementTree

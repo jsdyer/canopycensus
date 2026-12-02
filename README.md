@@ -5,7 +5,7 @@ Search municipal inventories by street, park, common name or scientific name. Ea
 [Open the explorer](https://coolcode.ca/canopycensus/) · [Saved results](https://coolcode.ca/canopycensus/results/)
 
 <!-- coolcode:guide -->
-Start with the Kwanzan cherries in Dunbar-Southlands, then change the city, neighbourhood or species. English, French and scientific names are searchable when the city supplies them. Choose a botanical genus to compare its share of each city’s captured inventory. The record count uses the selected inventory or neighbourhood as its denominator. Planting-year ranges include only valid recorded years.
+Start with the Kwanzan cherries in Dunbar-Southlands, then change the city, neighbourhood or species. English, French and scientific names are searchable when the city supplies them. In Edmonton, choose the city’s edible-fruit flag to compare neighbourhoods, then search a recorded fruit type or species. Choose a botanical genus to compare its share of each city’s captured inventory. The record count uses the selected inventory or neighbourhood as its denominator. Planting-year ranges include only valid recorded years.
 <!-- /coolcode:guide -->
 
 ## Sources and coverage
@@ -14,9 +14,13 @@ Start with the Kwanzan cherries in Dunbar-Southlands, then change the city, neig
 - [Ville de Montréal](https://donnees.montreal.ca/dataset/arbres) — Street and off-street records from boroughs in the city’s consolidated inventory. Separately published borough files are outside this capture. Park names stand in for missing streets where available. [Use terms](https://creativecommons.org/licenses/by/4.0/).
 - [Halifax Regional Municipality](https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/Public_Trees/FeatureServer/0) — Only installed trees owned by Halifax Regional Municipality. The source provides a street or location, with no neighbourhood field. Planting-year confidence varies by record. [Use terms](https://www.halifax.ca/home/open-data/open-data-licence).
 
+- [City of Edmonton Trees](https://data.edmonton.ca/Environmental-Services/Trees/eecg-fc54) — The municipal inventory gives a neighbourhood, location type, species, reported planting date and city edible-fruit flag. A missing flag stays unreported. Fruit names use the first line of the city’s type field. For the city’s full notes use the source. The collector excludes future dates and groups trees without publishing coordinates. [Use terms](https://data.edmonton.ca/stories/s/Open-Government-Licence-Edmonton/msh8-if28/).
+
+[Compare flagged trees in Edmonton neighbourhoods](https://coolcode.ca/canopycensus/results/edmonton-edible-fruit-trees/). The ranked table uses all inventoried trees within each neighbourhood as the denominator. Many planting records share June 1, 1990. The source date alone does not establish tree age.
+
 Vancouver supplies one current public-tree CSV. Montréal supplies the consolidated corporate borough file, which includes both street and off-street entries. Halifax supplies installed, municipally owned assets of type tree. Halifax and Vancouver civic numbers are stripped from the start of street labels. The collector does not publish coordinates or individual tree IDs. These inventory records do not measure canopy area, all trees, age or bloom dates.
 
-The snapshot check date in `web/data/index.json` is when the pipeline retrieved the files. City observation dates, if provided, appear separately. The site serves static files and processes filters in the browser. No account, API key or geolocation is required.
+The snapshot check date in `web/data/index.json` is the oldest included city check. Each city lists its own retrieval date. City observation dates, if provided, appear separately. The site serves static files and processes filters in the browser. No account, API key or geolocation is required.
 
 ## Expand or customize
 

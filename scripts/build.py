@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
 from html import escape
+import gzip
 import json
 from pathlib import Path
 import re
@@ -81,6 +82,9 @@ def build(root=ROOT):
     with tempfile.TemporaryDirectory(prefix="coolcode-tool-") as temporary:
         stage = Path(temporary) / "site"
         shutil.copytree(web, stage)
+        for packed in (stage / "data").glob("*.json.gz"):
+            packed.with_suffix("").write_bytes(gzip.decompress(packed.read_bytes()))
+            packed.unlink()
         index = stage / "index.html"
         page = index.read_text(encoding="utf-8")
         publish(root, stage, page, tool, render_page)

@@ -3,6 +3,7 @@ import {extraKey, options, search} from './model.mjs';
 const byId = id => document.getElementById(id);
 const form = byId('search');
 const city = byId('city'), query = byId('q'), extra = byId('extra');
+const fruit = byId('fruit-filter');
 const cached = new Map();
 const params = new URLSearchParams(location.search);
 let index, data, result, offset = 0, requestId = 0;
@@ -32,7 +33,7 @@ function paint() {
 }
 function apply(updateUrl = true) {
   if (!data) return;
-  result = search(data, query.value, extra.value);
+  result = search(data, query.value, extra.value, data.fruits ? fruit.value : '');
   offset = 0;
   paint();
   if (updateUrl) {
@@ -41,6 +42,7 @@ function apply(updateUrl = true) {
     url.searchParams.set('city', city.value);
     if (query.value.trim()) url.searchParams.set('q',query.value.trim());
     if (extra.value) url.searchParams.set(extraKey,extra.value);
+    if (data.fruits && fruit.value) url.searchParams.set('fruit',fruit.value);
     history.replaceState(null,'',url);
   }
 }
@@ -56,10 +58,12 @@ async function loadCity(selected, updateUrl) {
     if (requestId !== sequence) return;
     cached.set(name,loaded);
     data = loaded;
+    byId('fruit-control').hidden = !data.fruits;
+    byId('fruit-heading').hidden = !data.fruits;
     extra.replaceChildren(new Option('All', ''),...options(data).map(v => new Option(v,v)));
     if (selected && [...extra.options].some(opt => opt.value === selected)) extra.value = selected;
     const source = index.cities[name];
-    byId('coverage').textContent = source.scope+(source.first ? ' Available '+source.first+' to '+source.last+'.' : '');
+    byId('coverage').textContent = source.scope+' Checked '+(source.checked_at || index.checked_at)+'.'+(source.first ? ' Available '+source.first+' to '+source.last+'.' : '');
     apply(updateUrl);
   } catch {
     if (requestId === sequence) byId('coverage').textContent = 'This snapshot could not load. Search again to retry or open a saved city result below.';
@@ -72,7 +76,9 @@ async function start() {
   city.value = Object.hasOwn(index.cities,requestedCity) ? requestedCity : defaults.city;
   const preset = !params.has('city') && !params.has('q') && !params.has(extraKey);
   query.value = preset ? defaults.q : params.get('q') || '';
-  city.addEventListener('change', () => {query.value='';loadCity('', true);});
+  fruit.value = ['yes','no','unknown'].includes(params.get('fruit')) ? params.get('fruit') : '';
+  fruit.addEventListener('change', () => apply());
+  city.addEventListener('change', () => {query.value='';fruit.value='';loadCity('', true);});
   extra.addEventListener('change',() => apply());
   form.addEventListener('submit',event => {event.preventDefault(); if (data) apply(); else loadCity('',true);});
   byId('prev').onclick = () => {offset=Math.max(0,offset-pageSize);paint();};

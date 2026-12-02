@@ -20,6 +20,13 @@
       "source": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/Public_Trees/FeatureServer/0",
       "licence": "https://www.halifax.ca/home/open-data/open-data-licence",
       "scope": "Only installed trees owned by Halifax Regional Municipality. The source provides a street or location, with no neighbourhood field. Planting-year confidence varies by record."
+    },
+    "edmonton": {
+      "name": "Edmonton",
+      "publisher": "City of Edmonton",
+      "source": "https://data.edmonton.ca/Environmental-Services/Trees/eecg-fc54",
+      "licence": "https://data.edmonton.ca/stories/s/Open-Government-Licence-Edmonton/msh8-if28/",
+      "scope": "Edmonton’s municipal Trees inventory groups records by neighbourhood, species and location type, such as park or boulevard. The city supplies the edible-fruit flag. It describes the inventory classification and gives no information on current fruit, safe identification or permission to harvest."
     }
   },
   "examples": [
@@ -46,6 +53,15 @@
       "q": "Quercus",
       "title": "Oak trees in Halifax’s public inventory",
       "description": "Find Halifax streets with municipally owned oaks and check where the inventory records planting years."
+    },
+    {
+      "slug": "edmonton-edible-fruit-trees",
+      "city": "edmonton",
+      "area": "",
+      "q": "",
+      "fruit": "yes",
+      "title": "Where Edmonton records edible-fruit trees",
+      "description": "Compare Edmonton neighbourhoods by the number and share of inventoried trees the city flags as bearing edible fruit."
     }
   ],
   "related": [

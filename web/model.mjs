@@ -5,21 +5,26 @@ export function options(data) {
   return [...data.areas].sort((a, b) => a.localeCompare(b, 'en-CA'));
 }
 export const extraKey = 'area';
-export function search(data, query, area) {
+export function search(data, query, area, fruit = '') {
   const terms = fold(query).trim().split(/\s+/).filter(Boolean);
   const matches = [];
-  let base = 0, total = 0;
-  for (const [a, s, t, n, k, lo, hi] of data.rows) {
+  let base = 0, total = 0, dated = 0;
+  for (const [a, s, t, n, k, lo, hi, f] of data.rows) {
     const district = data.areas[a], street = data.streets[s], species = data.species[t];
     if (area && district !== area) continue;
     base += n;
-    const hay = fold([district, street, ...species].join(' '));
+    const [flag, kind] = data.fruits?.[f] || ['', ''];
+    if (fruit && flag !== fruit) continue;
+    const hay = fold([district, street, ...species, kind].join(' '));
     if (!terms.every(term => hay.includes(term))) continue;
     total += n;
+    dated += k;
     const span = lo === hi ? String(lo) : lo + '–' + hi;
-    matches.push({n, cells: [street, species[0], district, n.toLocaleString('en-CA'), k ? span+' ('+k.toLocaleString('en-CA')+' dated)' : 'Unreported']});
+    const cells = [street, species[0], district, n.toLocaleString('en-CA'), k ? span+' ('+k.toLocaleString('en-CA')+' dated)' : 'Unreported'];
+    if (data.fruits) cells.push(({yes:'Yes', no:'No', unknown:'Unreported'})[flag] + (kind ? ' · '+kind : ''));
+    matches.push({n, cells});
   }
   matches.sort((a,b) => b.n-a.n || a.cells[0].localeCompare(b.cells[0]) || a.cells[1].localeCompare(b.cells[1]));
   const share = base ? (100 * total / base).toFixed(1) : '0.0';
-  return {cells: matches.map(x => x.cells), summary: total.toLocaleString('en-CA')+' matching inventory records ('+share+'% of '+base.toLocaleString('en-CA')+' records in '+(area || 'this city inventory')+').'};
+  return {cells: matches.map(x => x.cells), summary: total.toLocaleString('en-CA')+' matching inventory records ('+share+'% of '+base.toLocaleString('en-CA')+' records in '+(area || 'this city inventory')+').'+(data.fruits ? ' '+dated.toLocaleString('en-CA')+' matching records have a reported planting date through the snapshot check.' : '')};
 }

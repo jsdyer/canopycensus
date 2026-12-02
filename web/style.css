@@ -23,3 +23,5 @@ th{background:var(--soft);font-size:.85rem;white-space:nowrap}#paging{display:fl
 footer{border-top:1px solid var(--edge);padding:1.4rem 0 3rem}
 @media(max-width:720px){form{grid-template-columns:1fr 1fr}form label:nth-child(2){grid-column:1/-1;grid-row:1}}
 @media(max-width:450px){form{grid-template-columns:1fr}form label:nth-child(2){grid-column:auto;grid-row:auto}.intro{padding:1.6rem 0}h1{font-size:2.7rem}.panel{padding:.8rem}header,footer,main{width:94%}}
+
+[hidden]{display:none!important}
