@@ -36,7 +36,8 @@ def publish(root, stage, page, tool, render):
     notes = '<section class="sources"><h2>Sources and coverage</h2><p>'+escape(METHOD)+'</p><p>Oldest city check '+escape(index['checked_at'])+'. Searches run in your browser.</p><ul>'
     for info in index['cities'].values():
         date_range = ' · '+info['first']+' to '+info['last'] if 'first' in info else ''
-        notes += '<li><strong>'+escape(info['name'])+'</strong>'+escape(date_range)+'<p>'+escape(info['scope'])+' Checked '+escape(info.get('checked_at',index['checked_at']))+'.'+'</p>'+link(info['source'],info['publisher'])+' · '+link(info['licence'],'Use terms')+'</li>'
+        edition = ' City data updated '+info['source_updated_at'][:10]+' UTC.' if info.get('source_updated_at') else ''
+        notes += '<li><strong>'+escape(info['name'])+'</strong>'+escape(date_range)+'<p>'+escape(info['scope'])+' Checked '+escape(info.get('checked_at',index['checked_at']))+'.'+escape(edition)+'</p>'+link(info['source'],info['publisher'])+' · '+link(info['licence'],'Use terms')+'</li>'
     notes += '</ul></section>'
     related = '<nav aria-label="Related reading"><h2>Related tools and field notes</h2>'+ ' · '.join(link(url,title) for title,url in config['related'])+'</nav>'
     def write(path, prefix, headline, description, content, search_title, script=False):

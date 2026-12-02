@@ -63,7 +63,7 @@ async function loadCity(selected, updateUrl) {
     extra.replaceChildren(new Option('All', ''),...options(data).map(v => new Option(v,v)));
     if (selected && [...extra.options].some(opt => opt.value === selected)) extra.value = selected;
     const source = index.cities[name];
-    byId('coverage').textContent = source.scope+' Checked '+(source.checked_at || index.checked_at)+'.'+(source.first ? ' Available '+source.first+' to '+source.last+'.' : '');
+    byId('coverage').textContent = source.scope+(source.source_updated_at ? ' City data updated '+source.source_updated_at.slice(0,10)+' UTC.' : '')+' Checked '+(source.checked_at || index.checked_at)+'.'+(source.first ? ' Available '+source.first+' to '+source.last+'.' : '');
     apply(updateUrl);
   } catch {
     if (requestId === sequence) byId('coverage').textContent = 'This snapshot could not load. Search again to retry or open a saved city result below.';

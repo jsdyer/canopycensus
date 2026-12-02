@@ -2,7 +2,7 @@
 import csv
 import gzip
 from collections import defaultdict
-from datetime import date
+from datetime import date, datetime, timezone
 import json
 from pathlib import Path
 import re
@@ -97,6 +97,8 @@ def refresh():
             if city == 'edmonton':
                 path = temp / (city + '.json')
                 path.with_suffix('.json.gz').write_bytes(gzip.compress(path.read_bytes(), mtime=0))
+                edition = json.loads((temp / 'edmonton-edition-end.json').read_text())['rowsUpdatedAt']
+                info = {**info, 'source_updated_at': datetime.fromtimestamp(edition, timezone.utc).isoformat().replace('+00:00','Z')}
             index['cities'][city] = {**info, 'count':count, 'checked_at':checked.isoformat()}
             index['count'] += count
             print(city, count, flush=True)
