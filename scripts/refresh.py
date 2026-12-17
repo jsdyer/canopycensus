@@ -1,5 +1,4 @@
 """Aggregate the cities' public inventory rows without publishing civic numbers."""
-import csv
 import gzip
 from collections import defaultdict
 from datetime import date, datetime, timezone
@@ -8,12 +7,11 @@ from pathlib import Path
 import re
 import tempfile
 
-from network import arcgis_rows, download
+from network import arcgis_rows
+from inventory import inventory_rows
 from edmonton import edmonton_rows
 
 ROOT = Path(__file__).resolve().parents[1]
-VAN = 'https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/public-trees/exports/csv?select=asset_id%2Caddress%2Ccommon_name%2Cgenus_name%2Cspecies_name%2Clocal_area&delimiter=%3B'
-MTL = 'https://donnees.montreal.ca/dataset/b89fd27d-4b49-461b-8e54-fa2b34a628c4/resource/64e28fe6-ef37-437a-972d-d1d3f1f7d891/download/arbres-publics.csv'
 HRM = 'https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/Public_Trees/FeatureServer/0'
 CIVIC = re.compile(r'^\d+(?:[-–]\d+)?[a-z]?\s+', re.I)
 
@@ -34,23 +32,22 @@ def city_rows(city, temp):
             yield ('Halifax Regional Municipality', CIVIC.sub('', words(r['LOCATION'])), r['SP_COMM'],
                    r['SP_SCIEN'], '', r['INSTYR'])
         return
-    url, sep = (VAN, ';') if city == 'vancouver' else (MTL, ',')
-    path = download(url, temp / (city + '-trees.csv'))
-    with path.open(encoding='utf-8-sig', newline='') as stream:
-        for r in csv.DictReader(stream, delimiter=sep):
-            if city == 'vancouver':
-                latin = ' '.join(x for x in [r['genus_name'].capitalize(), r['species_name'].lower()] if x)
-                yield (r['local_area'], CIVIC.sub('', words(r['address'])), r['common_name'], latin, '', '')
-            else:
-                yield (r['ARROND_NOM'], r['Rue'] or r['NOM_PARC'], r['Essence_ang'] or r['Essence_fr'],
-                       r['Essence_latin'], r['Essence_fr'], r['Date_Plantation'])
+    for r in inventory_rows(city, temp):
+        if city == 'vancouver':
+            latin = ' '.join(x for x in [r['genus_name'].capitalize(), r['species_name'].lower()] if x)
+            yield (r['local_area'], CIVIC.sub('', words(r['address'])), r['common_name'], latin, '', '')
+        else:
+            yield (r['ARROND_NOM'], r['Rue'] or r['NOM_PARC'], r['Essence_ang'] or r['Essence_fr'],
+                   r['Essence_latin'], r['Essence_fr'], r['Date_Plantation'])
 
 
 def aggregate(records, checked):
     lookups = [{}, {}, {}]
     groups = defaultdict(lambda: [0, 0, None, None])
     fruits = {}
+    source_count = 0
     for area, street, common, latin, french, raw_year, *fruit in records:
+        source_count += 1
         species = (words(common) or words(latin) or 'Unspecified tree', words(latin), words(french))
         values = [words(area) or 'Area unreported', words(street) or 'Street unreported', species]
         key = tuple(table.setdefault(value, len(table)) for table, value in zip(lookups, values))
@@ -72,6 +69,8 @@ def aggregate(records, checked):
             group[3] = max(group[3] or year, year)
     data = dict(zip(('areas', 'streets', 'species'), [list(table) for table in lookups]),
                 rows=[[*key[:3], *totals, *key[3:]] for key, totals in sorted(groups.items())])
+    if source_count != sum(row[3] for row in data['rows']):
+        raise ValueError('Tree inventory count changed during grouping')
     if fruits:
         data['fruits'] = list(fruits)
     return data
@@ -101,7 +100,7 @@ def refresh():
                 info = {**info, 'source_updated_at': datetime.fromtimestamp(edition, timezone.utc).isoformat().replace('+00:00','Z')}
             index['cities'][city] = {**info, 'count':count, 'checked_at':checked.isoformat()}
             index['count'] += count
-            print(city, count, flush=True)
+            print(f"{city}: verified {count} source records across {len(report['rows'])} groups", flush=True)
         save(temp / 'index.json', index)
         for name in [*config['cities'], 'index']:
             suffix = '.json.gz' if name == 'edmonton' else '.json'

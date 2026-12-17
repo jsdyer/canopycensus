@@ -22,6 +22,17 @@ Vancouver supplies one current public-tree CSV. Montréal supplies the consolida
 
 The snapshot check date in `web/data/index.json` is the oldest included city check. Each city lists its own retrieval date. City observation dates, if provided, appear separately. The site serves static files and processes filters in the browser. No account, API key or geolocation is required.
 
+## Import checks
+
+Each refresh checks CSV headers, quoting and row widths. It reconciles source rows with the grouped inventory counts before replacing any city’s capture. A missing row, repeated key or unresolved difference stops publication for review. The log reports the number of records and groups for each city.
+
+- Vancouver uses the public-trees catalogue count and checks each asset ID once.
+- Montréal compares the consolidated CSV with the city’s byte count and MD5 checksum, then checks the exact portal row count. Street and off-street inventories can reuse the same location number. The key is the pair `INV_TYPE` and `EMP_NO`.
+- Edmonton checks each page size, the total and the source edition. A portal row ID that repeats between pages is an error, even when the total matches.
+- Halifax online collection checks disjoint ArcGIS object-ID ranges and the filtered record total.
+
+These keys apply within one download only. No individual identifier is published or matched across refreshes. When replaying cached CSVs, keep their catalogue metadata and count responses together. Use the Edmonton pages with the `check_id` column (`edmonton-verified-<offset>.csv`).
+
 ## Expand or customize
 
 Edit `config/explorer.json` to change saved searches, source descriptions or related links. Each preset uses a city key, free-text query, title, description and a unique URL slug. Add another city by providing a source reader in `scripts/refresh.py` and matching configuration. The build verifies every saved example against real rows. It writes static HTML and a child sitemap. Searches opened with query parameters point back to the tool’s main canonical URL.
