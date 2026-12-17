@@ -1,4 +1,5 @@
-import {extraKey, options, search} from './model.mjs';
+import {extraKey, options, search} from './model.mjs?v=species1';
+import {acceptedNames, statusLink, incoming} from './species.mjs';
 
 const byId = id => document.getElementById(id);
 const form = byId('search');
@@ -8,6 +9,18 @@ const cached = new Map();
 const params = new URLSearchParams(location.search);
 let index, data, result, offset = 0, requestId = 0;
 const pageSize = 25;
+let names=new Map(), exact='', invalid=false;
+
+function linkFor(name) {
+  const href=statusLink(names,city.value,name);
+  if (!href) return null;
+  const a=document.createElement('a');
+  a.href=href;
+  a.referrerPolicy='no-referrer';
+  a.textContent='Check provincial status in Plant Atlas →';
+  a.setAttribute('aria-label','Check '+name+' in Plant Atlas');
+  return a;
+}
 
 async function json(path) {
   const response = await fetch(new URL('./data/'+path+'.json', import.meta.url));
@@ -15,13 +28,39 @@ async function json(path) {
   return response.json();
 }
 function paint() {
+  const message=byId('tree-match');
+  message.replaceChildren();
+  if (invalid) {
+    message.textContent='This link needs one city and a full scientific name. Choose a city and search again.';
+    byId('summary').textContent='';
+    byId('records').replaceChildren();
+    byId('paging').hidden=true;
+    return;
+  }
+  if (exact) {
+    if (result.cells.length) {
+      message.append('Exact scientific name · '+exact+' · '+index.cities[city.value].name+' ');
+      const link=linkFor(exact);
+      if (link) message.append(link);
+    } else {
+      message.textContent='No exact inventory match for '+exact+' with these filters. Search again to include other names.';
+    }
+  }
   byId('summary').textContent = result.summary;
-  const rows = result.cells.slice(offset, offset+pageSize).map(cells => {
+  const rows = result.cells.slice(offset, offset+pageSize).map((cells,i) => {
     const tr = document.createElement('tr');
     for (const value of cells) {
       const td = document.createElement('td');
       td.textContent = value;
       tr.append(td);
+    }
+    const name=result.botanical[offset+i];
+    if (name && !exact) {
+      const td=tr.cells[1], label=document.createElement('i');
+      label.textContent=name;
+      td.append(label);
+      const a=linkFor(name);
+      if (a) td.append(a);
     }
     return tr;
   });
@@ -33,14 +72,15 @@ function paint() {
 }
 function apply(updateUrl = true) {
   if (!data) return;
-  result = search(data, query.value, extra.value, data.fruits ? fruit.value : '');
+  result = search(data, query.value, extra.value, data.fruits ? fruit.value : '', exact);
   offset = 0;
   paint();
   if (updateUrl) {
     const url = new URL(location.href);
     url.search = '';
     url.searchParams.set('city', city.value);
-    if (query.value.trim()) url.searchParams.set('q',query.value.trim());
+    if (exact) url.searchParams.set('species',exact);
+    else if (query.value.trim()) url.searchParams.set('q',query.value.trim());
     if (extra.value) url.searchParams.set(extraKey,extra.value);
     if (data.fruits && fruit.value) url.searchParams.set('fruit',fruit.value);
     history.replaceState(null,'',url);
@@ -49,6 +89,7 @@ function apply(updateUrl = true) {
 async function loadCity(selected, updateUrl) {
   const sequence = ++requestId, name = city.value;
   data = null;
+  byId('tree-match').replaceChildren();
   byId('coverage').textContent = 'Loading '+index.cities[name].name+'…';
   byId('records').replaceChildren();
   byId('summary').textContent = '';
@@ -74,13 +115,17 @@ async function start() {
   index = catalogue;
   const requestedCity = params.get('city') || defaults.city;
   city.value = Object.hasOwn(index.cities,requestedCity) ? requestedCity : defaults.city;
-  const preset = !params.has('city') && !params.has('q') && !params.has(extraKey);
-  query.value = preset ? defaults.q : params.get('q') || '';
+  const selected=incoming(params,index.cities);
+  exact=selected?.name || '';
+  invalid=!!selected?.invalid;
+  byId('botany').hidden=false;
+  const preset = !selected && !params.has('city') && !params.has('q') && !params.has(extraKey);
+  query.value = selected ? exact : preset ? defaults.q : params.get('q') || '';
   fruit.value = ['yes','no','unknown'].includes(params.get('fruit')) ? params.get('fruit') : '';
   fruit.addEventListener('change', () => apply());
-  city.addEventListener('change', () => {query.value='';fruit.value='';loadCity('', true);});
+  city.addEventListener('change', () => {invalid=false;query.value=exact;fruit.value='';loadCity('', true);});
   extra.addEventListener('change',() => apply());
-  form.addEventListener('submit',event => {event.preventDefault(); if (data) apply(); else loadCity('',true);});
+  form.addEventListener('submit',event => {event.preventDefault(); exact='';invalid=false; if (data) apply(); else loadCity('',true);});
   byId('prev').onclick = () => {offset=Math.max(0,offset-pageSize);paint();};
   byId('next').onclick = () => {offset+=pageSize;paint();};
   const genus = byId('genus');
@@ -105,6 +150,10 @@ async function start() {
       byId('coverage').textContent='The genus comparison could not load. Try changing the genus again.';
     }
   });
+  fetch('/plantatlas/data/canonical-names.json',{referrerPolicy:'no-referrer',credentials:'omit'})
+    .then(r=>{if (!r.ok) throw Error();return r.json();})
+    .then(ids=>{names=acceptedNames(ids);if(data && result) paint();})
+    .catch(()=>{byId('tree-tip').textContent='Plant Atlas links are unavailable. You can still search the municipal records.';});
   await loadCity(preset ? defaults[extraKey] : params.get(extraKey), false);
 }
 start().catch(() => {byId('coverage').textContent = 'The interactive data could not load. The saved city results remain available below.';});

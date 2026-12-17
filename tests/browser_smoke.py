@@ -53,6 +53,10 @@ def main():
                 page.wait_for_function("document.querySelector('#extra').value === 'Chappelle'")
                 assert page.locator('#fruit-filter').input_value()=='yes'
                 page.screenshot(path=screenshots/'mobile.png')
+                page.route('**/plantatlas/data/canonical-names.json',lambda r:r.fulfill(json={'9053':'Populus tremuloides'}))
+                page.goto(url+'?city=edmonton&species=Populus+tremuloides&q=Private#search')
+                assert page.locator('#tree-match a').get_attribute('href')=='/plantatlas/?taxon=9053&species=Populus+tremuloides&province=AB#native'
+                assert page.locator('#records tr').count()>0
                 saved=browser.new_context(java_script_enabled=False).new_page()
                 saved.goto(url+'results/'+examples[-1]['slug']+'/')
                 assert saved.locator('#records tr').count()>0

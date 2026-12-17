@@ -44,7 +44,7 @@ def publish(root, stage, page, tool, render):
         view = page.replace('<!--headline-->', escape(headline)).replace('<!--lead-->',escape(description))
         view = view.replace('<!--content-->', content).replace('<!--sources-->',notes).replace('<!--related-->',related)
         view = view.replace('<!--search-title-->', escape(search_title))
-        view = view.replace('<!--interactive-->', '<script type="module" src="./app.mjs"></script>' if script else '')
+        view = view.replace('<!--interactive-->', '<script type="module" src="./app.mjs?v=species1"></script>' if script else '')
         record = dict(tool, url=home+path, description=description)
         if path:
             record['title'] = headline
@@ -61,7 +61,11 @@ def publish(root, stage, page, tool, render):
     params = {k:first[k] for k in ('city','q','area','fruit') if first.get(k)}
     options = ''.join(f'<option value="{escape(k)}">{escape(v["name"])}</option>' for k,v in index['cities'].items())
     controls = '<form id="search"><label>City<select name="city" id="city">'+options+'</select></label><label>'+escape(QUERY)+'<input name="q" id="q" type="search" value="'+escape(first['q'],quote=True)+'" placeholder="'+escape(PLACEHOLDER,quote=True)+'"></label><label>'+escape(FILTER)+'<select id="extra"><option value="">All</option></select></label><label id="fruit-control" hidden>City edible-fruit flag<select id="fruit-filter"><option value="">All records</option><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unreported</option></select></label><button type="submit">Search</button></form>'
-    controls += '<p id="coverage"></p>'
+    controls += ('<div id="botany" hidden><p id="tree-match" role="status"></p>'
+                 '<p id="tree-tip">Is a tree native to this province? Try '
+                 '<a href="?city=halifax&amp;species=Acer+rubrum#search">red maple in Halifax</a>. '
+                 'Plant Atlas links use the recorded scientific name. A planted tree can grow outside its native range.</p></div>'
+                 '<p id="coverage"></p>')
     output = '<section class="panel"><h2>Search the records</h2>'+controls+preview(first)+'<div id="paging" hidden><button type="button" id="prev">Previous</button><span id="range"></span><button type="button" id="next">Next</button></div></section>'
     output += '<noscript><p>The displayed example is available without JavaScript. Open a saved result for its full source notes.</p></noscript>'
     output += build_comparison(stage, index)

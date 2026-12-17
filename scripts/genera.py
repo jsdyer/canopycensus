@@ -6,15 +6,27 @@ import re
 
 def build_comparison(stage, index):
     by_genus = {}
+    matched = {}
     for city in index['cities']:
         data = json.loads((stage/'data'/(city+'.json')).read_text())
         totals = Counter()
+        named = Counter()
+        if sum(row[3] for row in data['rows']) != index['cities'][city]['count']:
+            raise ValueError('Cannot publish inconsistent city inventory counts')
         for _,_,species,n,*_ in data['rows']:
-            genus = data['species'][species][1].split(' ',1)[0].capitalize()
+            label = data['species'][species][1]
+            if re.fullmatch('[A-Z][a-z]+ [a-z][a-z-]+', label):
+                named[label] += n
+            genus = label.split(' ',1)[0].capitalize()
             if re.fullmatch('[A-Z][a-z]{2,}',genus) and genus not in ('Unknown','Unidentified','Unspecified','Other'):
                 totals[genus] += n
+        matched[city] = dict(name=index['cities'][city]['name'],
+                             checked=index['cities'][city].get('checked_at') or index['checked_at'],
+                             total=index['cities'][city]['count'], counts=dict(sorted(named.items())))
         for genus,n in totals.items():
             by_genus.setdefault(genus,{})[city] = n
+    (stage/'data/tree-species.json').write_text(json.dumps(dict(schema=1, cities=matched), ensure_ascii=False,
+                                                          separators=(',', ':'))+'\n')
     (stage/'data/genera.json').write_text(json.dumps(by_genus,ensure_ascii=False,separators=(',',':')))
     selected = 'Acer'
     options = ''.join('<option'+(' selected' if g==selected else '')+'>'+escape(g)+'</option>' for g in sorted(by_genus))

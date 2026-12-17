@@ -6,6 +6,8 @@ Search municipal inventories by street, park, common name or scientific name. Ea
 
 <!-- coolcode:guide -->
 Start with the Kwanzan cherries in Dunbar-Southlands, then change the city, neighbourhood or species. English, French and scientific names are searchable when the city supplies them. In Edmonton, choose the city’s edible-fruit flag to compare neighbourhoods, then search a recorded fruit type or species. Choose a botanical genus to compare its share of each city’s captured inventory. The record count uses the selected inventory or neighbourhood as its denominator. Planting-year ranges include only valid recorded years.
+
+Use Check provincial status on a matched species to open the botanical record in Plant Atlas. Try Halifax red maple to see how a species can have different records for each variety.
 <!-- /coolcode:guide -->
 
 ## Sources and coverage
@@ -32,6 +34,10 @@ Each refresh checks CSV headers, quoting and row widths. It reconciles source ro
 - Halifax online collection checks disjoint ArcGIS object-ID ranges and the filtered record total.
 
 These keys apply within one download only. No individual identifier is published or matched across refreshes. When replaying cached CSVs, keep their catalogue metadata and count responses together. Use the Edmonton pages with the `check_id` column (`edmonton-verified-<offset>.csv`).
+
+## Explore the same species
+
+Each build reconciles grouped counts to the city total and writes exact scientific names and municipal counts to `data/tree-species.json`. The browser checks the public `/plantatlas/data/canonical-names.json` for a unique accepted binomial before offering a link. A link sends only that scientific name, VASCAN ID and province. Streets, neighbourhoods, private search terms, cultivar labels and uncertain name matches stay out. Return links filter the city by the exact scientific name. Municipal plantings alone cannot establish native status.
 
 ## Expand or customize
 
