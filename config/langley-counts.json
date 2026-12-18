@@ -1,0 +1,133 @@
+{
+  "checked": "2026-12-18",
+  "total": 30416,
+  "heritage": 48,
+  "metres": 300,
+  "bands": [
+    10,
+    20,
+    30
+  ],
+  "groups": [
+    {
+      "label": "Cercidiphyllum japonicum (Katsura Tree)",
+      "counts": [
+        2,
+        7,
+        11
+      ]
+    },
+    {
+      "label": "Acer sp. (Maple)",
+      "counts": [
+        1,
+        6,
+        6
+      ]
+    },
+    {
+      "label": "Pinus sp. (Pine)",
+      "counts": [
+        1,
+        6,
+        6
+      ]
+    },
+    {
+      "label": "Picea sitchensis (Sitka Spruce)",
+      "counts": [
+        1,
+        5,
+        5
+      ]
+    },
+    {
+      "label": "Sorbus aucuparia (European Mountain Ash)",
+      "counts": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "label": "Picea sp. (Spruce)",
+      "counts": [
+        1,
+        4,
+        4
+      ]
+    },
+    {
+      "label": "Quercus x macdanielii 'Clemons'",
+      "counts": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "label": "Betula papyrifera (Paper Birch)",
+      "counts": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "Cercis canadensis(Eastern Redbud)",
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "Fagus sylvatica (European Beech)",
+      "counts": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "Liquidambar styraciflua 'Moraine' (Moraine Sweetgum)",
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "Picea engelmannii (Engleman Spruce)",
+      "counts": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "Pseudotsuga menziesii (Douglas Fir)",
+      "counts": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "Thuja plicata 'Excelsa' (Excelsa Red Cedar)",
+      "counts": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "Thuja plicata (Western Red Cedar)",
+      "counts": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

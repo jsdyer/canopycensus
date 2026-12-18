@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 from urllib.parse import urlencode
+from walk import walk_card, walk_sources
 from fruit import neighbourhoods
 from genera import build_comparison
 from view import example, HEADINGS, HEADLINE, SEARCH_TITLE, LEAD, METHOD, FILTER, QUERY, PLACEHOLDER
@@ -19,6 +20,7 @@ def table(rows, fruit=False):
     headings += '<th scope="col" id="fruit-heading"'+('' if fruit else ' hidden')+'>City edible-fruit flag</th>'
     cells = ''.join('<tr>'+''.join(f'<td>{escape(str(c))}</td>' for c in row)+'</tr>' for row in rows)
     return f'<div class="table-scroll" tabindex="0" aria-label="Scrollable results"><table><thead><tr>{headings}</tr></thead><tbody id="records">{cells}</tbody></table></div>'
+
 
 def publish(root, stage, page, tool, render):
     config = load(root/'config/explorer.json')
@@ -40,15 +42,16 @@ def publish(root, stage, page, tool, render):
         notes += '<li><strong>'+escape(info['name'])+'</strong>'+escape(date_range)+'<p>'+escape(info['scope'])+' Checked '+escape(info.get('checked_at',index['checked_at']))+'.'+escape(edition)+'</p>'+link(info['source'],info['publisher'])+' · '+link(info['licence'],'Use terms')+'</li>'
     notes += '</ul></section>'
     related = '<nav aria-label="Related reading"><h2>Related tools and field notes</h2>'+ ' · '.join(link(url,title) for title,url in config['related'])+'</nav>'
-    def write(path, prefix, headline, description, content, search_title, script=False):
+    def write(path, prefix, headline, description, content, search_title, script=False, sources=None):
         view = page.replace('<!--headline-->', escape(headline)).replace('<!--lead-->',escape(description))
-        view = view.replace('<!--content-->', content).replace('<!--sources-->',notes).replace('<!--related-->',related)
+        view = view.replace('<!--content-->', content).replace('<!--sources-->',sources or notes).replace('<!--related-->',related)
         view = view.replace('<!--search-title-->', escape(search_title))
         view = view.replace('<!--interactive-->', '<script type="module" src="./app.mjs?v=species1"></script>' if script else '')
         record = dict(tool, url=home+path, description=description)
         if path:
-            record['title'] = headline
-            view = view.replace(' · {{TITLE}} · CoolCode</title>', ' · '+escape(tool['title'])+' · CoolCode</title>')
+            if path != 'langley/':
+                record['title'] = headline
+                view = view.replace(' · {{TITLE}} · CoolCode</title>', ' · '+escape(tool['title'])+' · CoolCode</title>')
         target = stage/path
         target.mkdir(exist_ok=True, parents=True)
         (target/'index.html').write_text(render(view, record, prefix), encoding='utf-8')
@@ -71,6 +74,7 @@ def publish(root, stage, page, tool, render):
     output += build_comparison(stage, index)
     output += '<section><h2>Saved city results</h2>'+cards+'</section>'
     (stage/'data/presets.json').write_text(json.dumps(params,ensure_ascii=False), encoding='utf-8')
+    output = '<p class="walk-invite"><strong>Outdoors in Langley?</strong> <a href="./langley/">Try the Fort to Fort tree hunt</a> with a printable checklist.</p>' + output
     write('', './', HEADLINE, LEAD, output, SEARCH_TITLE, True)
     write(result_path, '../', 'Saved city results', 'Explore precomputed city results from '+tool['title']+'.', cards, tool['title']+' city results')
     for item in examples:
@@ -81,6 +85,12 @@ def publish(root, stage, page, tool, render):
         body += '<section><h2>More city results</h2>'+cards+'</section>'
         write(result_path+item['slug']+'/', '../../', item['title'], item['description'], body, item['title'])
     from xml.etree.ElementTree import Element, SubElement, ElementTree
+    walk = load(root/'config/langley-counts.json')
+    clues = load(root/'config/langley-clues.json')
+    write('langley/', '../', 'Fort to Fort tree hunt',
+          'Compare the trees in Langley’s municipal inventory with what you can see from a public trail.',
+          walk_card(walk, clues) + '<script type="module" src="../walk.mjs"></script>',
+          'Fort Langley tree walk', sources=walk_sources(walk))
     urlset = Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for url in all_urls:
         SubElement(SubElement(urlset,'url'),'loc').text=url

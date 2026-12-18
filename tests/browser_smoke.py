@@ -62,6 +62,21 @@ def main():
                 assert saved.locator('#records tr').count()>0
                 assert saved.locator('h1').inner_text()==examples[-1]['title']
                 assert 'Chappelle' in saved.locator('table').last.inner_text()
+                for width in (360, 1200):
+                    page.set_viewport_size({'width':width,'height':880})
+                    page.goto(url)
+                    page.locator('.walk-invite a').click()
+                    page.locator('#walk-band').wait_for()
+                    assert '47 municipal' in page.locator('#walk-total').inner_text()
+                    page.locator('.walk-clue input').first.check()
+                    assert '1 of 4' in page.locator('#walk-score').inner_text()
+                    for index,total in [('0',12), ('1',42)]:
+                        page.select_option('#walk-band', index)
+                        assert f'{total} municipal' in page.locator('#walk-total').inner_text()
+                    page.locator('#walk-reset').click()
+                    assert '0 of 4' in page.locator('#walk-score').inner_text()
+                    assert 'segment=362' in page.locator('.walk-map').get_attribute('href')
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 assert not errors,errors
                 browser.close()
         finally:

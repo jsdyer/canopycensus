@@ -11,7 +11,7 @@ class BuildTests(unittest.TestCase):
     def test_saved_results_have_canonical_sources_and_real_rows(self):
         build()
         examples=json.loads((ROOT/'config/explorer.json').read_text())['examples']
-        paths=['','results/']+['results/'+p['slug']+'/' for p in examples]
+        paths=['','results/']+['results/'+p['slug']+'/' for p in examples]+['langley/']
         tool=metadata()
         sitemap=ElementTree.parse(ROOT/'dist/sitemap.xml')
         urls=[n.text for n in sitemap.findall('.//{*}loc')]
@@ -22,7 +22,7 @@ class BuildTests(unittest.TestCase):
             self.assertIn('data-coolcode-commitments',html)
             self.assertIn('Sources and coverage',html)
             self.assertNotIn('{{',html)
-            if p not in ('','results/'):
+            if p not in ('','results/','langley/'):
                 self.assertIn('<tbody id="records"><tr>',html)
                 self.assertIn('Explore all matching records',html)
 

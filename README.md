@@ -8,6 +8,8 @@ Search municipal inventories by street, park, common name or scientific name. Ea
 Start with the Kwanzan cherries in Dunbar-Southlands, then change the city, neighbourhood or species. English, French and scientific names are searchable when the city supplies them. In Edmonton, choose the city’s edible-fruit flag to compare neighbourhoods, then search a recorded fruit type or species. Choose a botanical genus to compare its share of each city’s captured inventory. The record count uses the selected inventory or neighbourhood as its denominator. Planting-year ranges include only valid recorded years.
 
 Use Check provincial status on a matched species to open the botanical record in Plant Atlas. Try Halifax red maple to see how a species can have different records for each variety.
+
+In Fort Langley, open the printable Fort to Fort tree hunt. Try the pine and spruce clues, then narrow the distance from the mapped trail to see how many Township inventory records remain. Look only from signed public paths and respect closures.
 <!-- /coolcode:guide -->
 
 ## Sources and coverage
@@ -39,7 +41,20 @@ These keys apply within one download only. No individual identifier is published
 
 Each build reconciles grouped counts to the city total and writes exact scientific names and municipal counts to `data/tree-species.json`. The browser checks the public `/plantatlas/data/canonical-names.json` for a unique accepted binomial before offering a link. A link sends only that scientific name, VASCAN ID and province. Streets, neighbourhoods, private search terms, cultivar labels and uncertain name matches stay out. Return links filter the city by the exact scientific name. Municipal plantings alone cannot establish native status.
 
+## Fort to Fort tree hunt
+
+[Open the field card](https://coolcode.ca/canopycensus/langley/) · [View the reviewed Trailglass segment](https://coolcode.ca/trailglass/?region=langley&segment=362&name=Fort+to+Fort+Trail#map-title)
+
+The Township of Langley’s [self-guided nature tour (PDF)](https://web-docs.tol.ca/docs/neighbourhood-nature-tour.pdf) lists the Fort-to-Fort Trail at stop 3. This short observation exercise uses the roughly 300 m segment numbered 362 in the [Trails layer](https://services5.arcgis.com/frpHL0Fv8koQRVWY/arcgis/rest/services/Trails/FeatureServer/0). Check current signs and closures. No individual tree locations or private-property directions are published.
+
+On December 18, 2026 the [Township Tree Inventory](https://services5.arcgis.com/frpHL0Fv8koQRVWY/arcgis/rest/services/Tree_Inventory/FeatureServer/0) contained 30,416 records, including 48 tagged Heritage Tree across the whole layer. The walk only counts municipal records near the segment. For each of 1,230 distinct inventory points in the surrounding query envelope, we used the shortest point-to-segment distance along the polyline, including endpoints, in a local equirectangular projection at 49.1726° N. The nested 10, 20 and 30 m bands contain 12, 42 and 47 records respectively. Each row is one source label, including genus-only labels. Clues group matching labels and link to botanical references. A tick is a private observation in this page only. The four-city inventory totals and monthly refresh exclude this separate dated sample.
+
+Contains information licensed under the [Open Government License – Township of Langley](https://www.tol.ca/connect/freedom-of-information-and-data-use/open-data-licence).
+
 ## Expand or customize
+
+To expand this walk, add a name, exact inventory label prefix, observation clue and HTTPS reference to `config/langley-clues.json`. Set distance thresholds in `BANDS` in `scripts/langley.py` and regenerate the counts if changing them. Keep the query envelope wider than the largest threshold on every side. Recheck the Township guide and segment before publishing. Run `python3 scripts/langley.py` for the five public query URLs. Save the responses to a temporary directory outside this repository using the printed filenames, then run `python3 scripts/langley.py --input /path/to/responses --date YYYY-MM-DD > /tmp/langley-counts.json` with the actual retrieval date. Compare counts before replacing `config/langley-counts.json`, update the dated examples and regression checks, then build and test below. The monthly city download is unnecessary for a walk-only change. Commit only the aggregate and reviewed source changes and push to main to publish.
+
 
 Edit `config/explorer.json` to change saved searches, source descriptions or related links. Each preset uses a city key, free-text query, title, description and a unique URL slug. Add another city by providing a source reader in `scripts/refresh.py` and matching configuration. The build verifies every saved example against real rows. It writes static HTML and a child sitemap. Searches opened with query parameters point back to the tool’s main canonical URL.
 

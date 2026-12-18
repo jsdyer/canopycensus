@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Pine",
+    "prefix": "Pinus ",
+    "clue": "Can you spot needles growing together in small bundles on the same twig?",
+    "source": "https://extension.illinois.edu/blogs/garden-scoop/2021-12-11-how-identify-common-holiday-evergreens"
+  },
+  {
+    "name": "Spruce",
+    "prefix": "Picea ",
+    "clue": "Look for short needles attached one by one, pointing out around a twig.",
+    "source": "https://extension.illinois.edu/blogs/garden-scoop/2021-12-11-how-identify-common-holiday-evergreens"
+  },
+  {
+    "name": "Western redcedar",
+    "prefix": "Thuja plicata",
+    "clue": "Look for tiny, overlapping scales along the branch tips. Can you see any little upright cones?",
+    "source": "https://landscapeplants.oregonstate.edu/plants/thuja-plicata"
+  },
+  {
+    "name": "Katsura",
+    "prefix": "Cercidiphyllum japonicum",
+    "clue": "In leaf, look for pairs of rounded, heart-shaped leaves. Redbud can have a similar shape.",
+    "source": "https://landscapeplants.oregonstate.edu/plants/cercidiphyllum-japonicum"
+  }
+]

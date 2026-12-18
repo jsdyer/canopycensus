@@ -1,7 +1,7 @@
 {
   "id": "canopycensus",
   "title": "Canopy Census",
-  "description": "Search public-tree inventories in four Canadian cities and compare species, neighbourhoods and Edmonton’s edible-fruit records.",
+  "description": "Search four Canadian city tree inventories, compare Edmonton’s edible-fruit records or try a tree hunt in Fort Langley.",
   "category": "places",
   "tags": [
     "public trees",
@@ -16,7 +16,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Municipal inventories from Vancouver, Edmonton, Montréal and Halifax. Edmonton supplies the edible-fruit flag and recorded fruit types.",
+    "detail": "Vancouver, Edmonton, Montréal and Halifax inventories. A separate dated Township of Langley snapshot supports the trail walk.",
     "cadence": "Monthly",
     "probes": [
       {
@@ -54,6 +54,10 @@
     {
       "title": "Where Edmonton records edible-fruit trees",
       "path": "results/edmonton-edible-fruit-trees/"
+    },
+    {
+      "title": "Fort to Fort tree hunt in Langley",
+      "path": "langley/"
     }
   ]
 }
