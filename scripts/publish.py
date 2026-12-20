@@ -22,6 +22,33 @@ def table(rows, fruit=False):
     return f'<div class="table-scroll" tabindex="0" aria-label="Scrollable results"><table><thead><tr>{headings}</tr></thead><tbody id="records">{cells}</tbody></table></div>'
 
 
+def specimen_links(examples, cities, home, path, prefix):
+    """Shortcuts to illustrated city examples. All examples also have full text links."""
+    if path == 'langley/':
+        return ''
+    plates = {
+        'kwanzan-cherries-dunbar-southlands': ('cherry', 'Cherries'),
+        'montreal-maple-trees': ('maple', 'Maples'),
+        'halifax-oak-trees': ('oak', 'Oaks'),
+        'edmonton-edible-fruit-trees': ('fruit', 'Fruit trees'),
+    }
+    links = []
+    for item in examples:
+        if item['slug'] not in plates:
+            continue
+        symbol, label = plates[item['slug']]
+        route = 'results/'+item['slug']+'/'
+        current = ' aria-current="page"' if path == route else ''
+        city = escape(cities[item['city']]['name'])
+        links.append(f'<a href="{home}{route}"{current}>'
+                     f'<svg aria-hidden="true" viewBox="0 0 144 140"><use href="{prefix}specimens.svg#{symbol}"/></svg>'
+                     f'<strong>{label}</strong><span>{city}</span></a>')
+    if not links:
+        return ''
+    return ('<nav class="specimens" aria-label="Illustrated city results">'
+            '<p>Explore by city</p>' + ''.join(links) + '</nav>')
+
+
 def publish(root, stage, page, tool, render):
     config = load(root/'config/explorer.json')
     index = load(stage/'data/index.json')
@@ -44,9 +71,12 @@ def publish(root, stage, page, tool, render):
     related = '<nav aria-label="Related reading"><h2>Related tools and field notes</h2>'+ ' · '.join(link(url,title) for title,url in config['related'])+'</nav>'
     def write(path, prefix, headline, description, content, search_title, script=False, sources=None):
         view = page.replace('<!--headline-->', escape(headline)).replace('<!--lead-->',escape(description))
+        if not path:
+            view = view.replace('href="/{{TOOL_ID}}/#search"', 'href="#search"')
+        view = view.replace('<!--specimens-->', specimen_links(examples, index['cities'], home, path, prefix))
         view = view.replace('<!--content-->', content).replace('<!--sources-->',sources or notes).replace('<!--related-->',related)
         view = view.replace('<!--search-title-->', escape(search_title))
-        view = view.replace('<!--interactive-->', '<script type="module" src="./app.mjs?v=species1"></script>' if script else '')
+        view = view.replace('<!--interactive-->', '<script type="module" src="./app.mjs?v=field1"></script>' if script else '')
         record = dict(tool, url=home+path, description=description)
         if path:
             if path != 'langley/':
@@ -63,18 +93,19 @@ def publish(root, stage, page, tool, render):
     first = examples[0]
     params = {k:first[k] for k in ('city','q','area','fruit') if first.get(k)}
     options = ''.join(f'<option value="{escape(k)}">{escape(v["name"])}</option>' for k,v in index['cities'].items())
-    controls = '<form id="search"><label>City<select name="city" id="city">'+options+'</select></label><label>'+escape(QUERY)+'<input name="q" id="q" type="search" value="'+escape(first['q'],quote=True)+'" placeholder="'+escape(PLACEHOLDER,quote=True)+'"></label><label>'+escape(FILTER)+'<select id="extra"><option value="">All</option></select></label><label id="fruit-control" hidden>City edible-fruit flag<select id="fruit-filter"><option value="">All records</option><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unreported</option></select></label><button type="submit">Search</button></form>'
+    controls = ('<div class="lookup"><div class="search-title"><h2>Search the records</h2>'
+                '<button id="reset" type="button" hidden>Clear filters</button></div>')
+    controls += '<form id="search"><label>City<select name="city" id="city">'+options+'</select></label><label>'+escape(QUERY)+'<input name="q" id="q" type="search" value="'+escape(first['q'],quote=True)+'" placeholder="'+escape(PLACEHOLDER,quote=True)+'"></label><label>'+escape(FILTER)+'<select id="extra"><option value="">All</option></select></label><label id="fruit-control" hidden>City edible-fruit flag<select id="fruit-filter"><option value="">All records</option><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unreported</option></select></label><button type="submit">Search</button></form></div>'
     controls += ('<div id="botany" hidden><p id="tree-match" role="status"></p>'
                  '<p id="tree-tip">Is a tree native to this province? Try '
                  '<a href="?city=halifax&amp;species=Acer+rubrum#search">red maple in Halifax</a>. '
                  'Plant Atlas links use the recorded scientific name. A planted tree can grow outside its native range.</p></div>'
                  '<p id="coverage"></p>')
-    output = '<section class="panel"><h2>Search the records</h2>'+controls+preview(first)+'<div id="paging" hidden><button type="button" id="prev">Previous</button><span id="range"></span><button type="button" id="next">Next</button></div></section>'
+    output = '<section class="panel">'+controls+preview(first)+'<div id="paging" hidden><button type="button" id="prev">Previous</button><span id="range"></span><button type="button" id="next">Next</button></div></section>'
     output += '<noscript><p>The displayed example is available without JavaScript. Open a saved result for its full source notes.</p></noscript>'
     output += build_comparison(stage, index)
     output += '<section><h2>Saved city results</h2>'+cards+'</section>'
     (stage/'data/presets.json').write_text(json.dumps(params,ensure_ascii=False), encoding='utf-8')
-    output = '<p class="walk-invite"><strong>Outdoors in Langley?</strong> <a href="./langley/">Try the Fort to Fort tree hunt</a> with a printable checklist.</p>' + output
     write('', './', HEADLINE, LEAD, output, SEARCH_TITLE, True)
     write(result_path, '../', 'Saved city results', 'Explore precomputed city results from '+tool['title']+'.', cards, tool['title']+' city results')
     for item in examples:

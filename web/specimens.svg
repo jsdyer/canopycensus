@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="leaf" x2=".85" y2="1">
+      <stop stop-color="#b0b757"/><stop offset=".56" stop-color="#68883c"/><stop offset="1" stop-color="#365833"/>
+    </linearGradient>
+    <linearGradient id="autumn" x2=".6" y2="1">
+      <stop stop-color="#f79538"/><stop offset=".45" stop-color="#db5422"/><stop offset="1" stop-color="#9b2f19"/>
+    </linearGradient>
+    <radialGradient id="pinks">
+      <stop stop-color="#b93450"/><stop offset=".5" stop-color="#ef8d94"/><stop offset="1" stop-color="#ffced0"/>
+    </radialGradient>
+    <radialGradient id="russet" cx=".26" cy=".22" r=".9">
+      <stop stop-color="#ffda86"/><stop offset=".35" stop-color="#f28b3c"/><stop offset=".66" stop-color="#ce3b21"/><stop offset="1" stop-color="#873220"/>
+    </radialGradient>
+    <g id="blade">
+      <path fill="url(#leaf)" stroke="#41602d" stroke-width="1.1" d="M0 0Q-1-19 20-22L23-24L26-23L30-25L32-24L38-25L41-24Q54-25 68-33Q64-27 61-21L58-19L57-14L54-13L52-9L49-9L47-6L44-6Q27 11 0 0Z"/>
+      <path fill="#16492d" opacity=".35" d="M0 0Q21-14 44-18Q59-24 68-33Q44 17 0 0"/>
+      <path fill="none" stroke="#e6ce80" stroke-width="1" d="M-5 4Q17-12 44-18Q58-23 65-31M12-6L19-20M15-7L32-2M25-12L34-23M30-14L45-10M39-17L48-23M44-18L54-16"/>
+    </g>
+    <g id="flower">
+      <path fill="url(#pinks)" stroke="#bc5761" stroke-width="1.1" d="M-11-12Q-17-21-6-27L-3-24Q7-33 12-17L11-11Q24-20 27-8L24-5Q29 6 12 6Q27 18 14 23L10 22Q6 31-3 13Q-9 28-19 23L-18 18Q-31 15-15 3Q-33 2-27-10L-23-11Q-21-21-11-12Z"/>
+      <path fill="#ffaab3" stroke="#cd5465" d="M-14 3Q-22-10-10-9Q-5-18 2-11Q15-20 12-7Q22-2 10 4Q16 17 4 13Q-6 22-8 10Q-19 11-14 3Z"/>
+      <path fill="#cb3d5c" d="M-1 1L-6-19L1-6L8-18L6-5L19-10L7 0L20 1L5 4L10 18L1 7L-9 20L-6 4L-20 7L-5-1L-20-11Z"/>
+      <g fill="none" stroke="#ffd088" stroke-width="1.5" stroke-linecap="round">
+        <path d="M0 0L-11-6M0 0L1-12M0 0L12-5M0 0L9 7M0 0L-5 12M0 0L-10 2"/>
+        <path stroke-width="3" d="M-11-6h.2M1-12h.2M12-5h.2M9 7h.2M-5 12h.2M-10 2h.2"/>
+      </g>
+      <circle fill="#edaf4a" r="4"/>
+    </g>
+  </defs>
+  <symbol id="cherry" viewBox="0 0 144 140">
+    <path fill="#664229" d="M24 134Q48 108 56 80L60 30L64 73Q95 63 123 29Q103 62 67 83L48 117L32 136Z"/>
+    <use href="#blade" transform="translate(56 88) rotate(-85) scale(.87)"/>
+    <use href="#blade" transform="translate(57 97) rotate(202) scale(.73)"/>
+    <use href="#blade" transform="translate(63 93) rotate(41) scale(1.04)"/>
+    <use href="#blade" transform="translate(83 59) rotate(-27) scale(.87)"/>
+    <use href="#flower" transform="translate(36 70) rotate(-27) scale(1.09)"/>
+    <use href="#flower" transform="translate(71 37) scale(1.18)"/>
+    <use href="#flower" transform="translate(109 66) rotate(17) scale(.95)"/>
+    <use href="#flower" transform="translate(75 85) scale(.69)"/>
+    <path fill="#cd6172" d="M51 113Q51 95 64 108L61 111Q67 122 51 113Z"/>
+  </symbol>
+  <symbol id="maple" viewBox="0 0 144 140">
+    <g transform="rotate(8 72 70)">
+      <path fill="url(#autumn)" stroke="#ad4821" stroke-width="1.3" stroke-linejoin="round" d="M71 96Q53 100 38 111L41 99L23 102L30 93L9 81L21 78L5 59L23 63L19 44L34 53L34 39Q57 70 53 50L45 25L57 31L56 16L66 24L72 2L82 25L91 14L90 32L101 26Q84 64 96 53L111 33L112 49L128 40L124 58L139 56L126 75L136 78L112 90L120 99L101 96L105 107Z"/>
+      <path fill="#99251a" opacity=".47" d="M71 96L72 3L82 25L91 14L90 32L101 26Q84 64 96 53L111 33L87 77L139 56L71 96L120 99L101 96L105 107ZM71 96L5 59L23 63L19 44L63 82L34 39Z"/>
+      <path fill="none" stroke="#fcba58" stroke-width="1.25" d="M72 97V10M71 95L22 49M71 95L125 44M71 95L30 100M71 95L114 97M72 61L50 31M72 63L96 32M72 43L58 22M72 44L88 21M46 72L12 62M46 72L37 47M58 83L17 81M100 69L110 43M100 69L132 60M85 82L127 79"/>
+      <path fill="#a24020" d="M71 89Q75 120 61 135L66 137Q80 117 73 89Z"/>
+    </g>
+  </symbol>
+  <symbol id="oak" viewBox="0 0 144 140">
+    <g transform="translate(52 111) rotate(31)">
+      <path fill="url(#leaf)" stroke="#476632" stroke-width="1.2" d="M0 0C-5-11-29 1-26-17C-25-25-13-17-14-25C-15-30-42-26-40-45C-39-58-21-45-21-53C-22-60-44-58-39-76C-35-87-18-67-19-81C-40-101-18-109-12-98C-7-92-11-114 3-114C21-114 6-93 16-98C32-111 41-87 21-82C14-72 38-86 39-72C41-58 17-60 21-49C44-66 49-35 21-32C8-28 16-21 23-24C41-26 31-5 17-7Q5-7 0 0Z"/>
+      <path fill="#254e2d" opacity=".4" d="M0 0L3-112Q14-110 12-97Q32-106 35-90L4-70L34-77Q45-62 19-57L3-42L34-51Q46-38 14-31L1-17L29-21Q32-9 16-7Z"/>
+      <path fill="none" stroke="#f0d880" stroke-width="1.4" d="M0 2L3-108M1-15Q-6-15-22-16M1-29Q-5-38-36-44M1-49Q-6-63-33-74M2-74L-24-96M2-73L26-94M1-53Q3-59 33-71M1-29Q8-40 34-46M0-12L25-18"/>
+    </g>
+    <path fill="none" stroke="#68422b" stroke-width="4" stroke-linecap="round" d="M39 134L54 107M46 121Q78 111 86 92"/>
+    <path fill="none" stroke="#68422b" stroke-width="3" d="M52 111L33 80"/>
+    <g id="nut" transform="translate(30 79) rotate(-14)">
+      <path fill="#ad6830" d="M-17-4Q-21-33 0-40Q24-32 16-4Z"/>
+      <path fill="#e9a347" d="M-12-6Q-16-28-2-36L-4-5Z"/>
+      <path fill="#634329" d="M-21-8Q0-15 21-8Q19 10 0 10Q-20 9-21-8"/>
+      <path fill="none" stroke="#bc975b" stroke-width="2" stroke-dasharray="3 3" d="M-17-5Q0-8 17-5M-12 0Q0-2 13 0M-7 4H8"/>
+    </g>
+    <use href="#nut" transform="translate(48 123) rotate(102) scale(.74) translate(-30 -79)"/>
+  </symbol>
+  <symbol id="fruit" viewBox="0 0 144 140">
+    <use href="#blade" transform="translate(73 51) rotate(-12) scale(1.07)"/>
+    <use href="#blade" transform="translate(68 47) rotate(-3) scale(-.92 .92)"/>
+    <path fill="#7f4728" d="M72 64Q70 32 57 10L63 6Q78 33 76 64Z"/>
+    <path fill="url(#russet)" stroke="#aa4526" stroke-width="1.15" d="M73 61C112 42 139 61 122 101C105 144 90 131 73 130C55 133 41 141 25 103C6 57 41 45 73 61Z"/>
+    <path fill="#983427" d="M55 61Q75 67 93 59Q80 69 55 61Z"/>
+    <path fill="#ffebae" d="M28 87Q30 62 50 63Q36 74 35 86Z" opacity=".66"/>
+    <path fill="none" stroke="#ffd391" stroke-width="2" stroke-dasharray="1 10" stroke-linecap="round" opacity=".75" d="M31 96Q51 71 79 72M40 109Q69 83 114 76M55 118Q66 104 103 101M81 118Q90 115 112 112"/>
+  </symbol>
+</svg>

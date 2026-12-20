@@ -32,6 +32,11 @@ def main():
                 assert page.locator('#records tr').count()
                 assert page.locator('#q').input_value() == examples[0]['q']
                 page.screenshot(path=screenshots/'desktop.png')
+                assert page.locator(".specimens a").count()==4
+                assert page.locator(".specimens a").last.get_attribute("href")==f"/{name}/results/{examples[-1]['slug']}/"
+                page.locator("#reset").click()
+                assert not page.locator("#q").input_value() and not page.locator("#extra").input_value()
+                assert page.locator("#records tr").count() and "?city=vancouver" in page.url
                 page.set_viewport_size({'width':390,'height':844})
                 city = examples[-1]['city']
                 page.locator('#city').select_option(city)

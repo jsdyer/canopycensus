@@ -126,6 +126,15 @@ async function start() {
   city.addEventListener('change', () => {invalid=false;query.value=exact;fruit.value='';loadCity('', true);});
   extra.addEventListener('change',() => apply());
   form.addEventListener('submit',event => {event.preventDefault(); exact='';invalid=false; if (data) apply(); else loadCity('',true);});
+  const reset = byId('reset');
+  reset.hidden = false;
+  reset.addEventListener('click', () => {
+    invalid = false;
+    exact = query.value = extra.value = fruit.value = '';
+    if (data) apply();
+    else loadCity('', true);
+    query.focus();
+  });
   byId('prev').onclick = () => {offset=Math.max(0,offset-pageSize);paint();};
   byId('next').onclick = () => {offset+=pageSize;paint();};
   const genus = byId('genus');
