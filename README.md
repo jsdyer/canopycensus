@@ -5,12 +5,20 @@ Search municipal inventories by street, park, common name or scientific name. Ea
 [Open the explorer](https://coolcode.ca/canopycensus/) · [Saved results](https://coolcode.ca/canopycensus/results/)
 
 <!-- coolcode:guide -->
-Start with the Kwanzan cherries in Dunbar-Southlands, then change the city, neighbourhood or species. English, French and scientific names are searchable when the city supplies them. In Edmonton, choose the city’s edible-fruit flag to compare neighbourhoods, then search a recorded fruit type or species. Choose a botanical genus to compare its share of each city’s captured inventory. The record count uses the selected inventory or neighbourhood as its denominator. Planting-year ranges include only valid recorded years.
+Start with the Kwanzan cherries in Dunbar-Southlands, then change the city, neighbourhood or species. English, French and scientific names are searchable when the city supplies them. The Montréal maple explorer has an interactive French edition with borough comparisons; its maple filter uses the exact botanical genus Acer, not a text substring. In Edmonton, choose the city’s edible-fruit flag to compare neighbourhoods, then search a recorded fruit type or species. Choose a botanical genus to compare its share of each city’s captured inventory. The record count uses the selected inventory or neighbourhood as its denominator. Planting-year ranges include only valid recorded years.
 
 Use Check provincial status on a matched species to open the botanical record in Plant Atlas. Try Halifax red maple to see how a species can have different records for each variety.
 
 In Fort Langley, open the printable Fort to Fort tree hunt. Try the pine and spruce clues, then narrow the distance from the mapped trail to see how many Township inventory records remain. Look only from signed public paths and respect closures.
 <!-- /coolcode:guide -->
+
+## Montréal: bilingual maple explorer
+
+[Les érables recensés à Montréal (français)](https://coolcode.ca/canopycensus/results/montreal-maple-trees/fr/) · [English saved result](https://coolcode.ca/canopycensus/results/montreal-maple-trees/)
+
+The French edition and the English maple example use the same monthly consolidated inventory and exact botanical genus `Acer` (the first scientific-name token). A free-text search for “Acer” can also match names such as `Platanus x acerifolia`; these other genera are excluded from the maple view. With the 2026-12-17 snapshot, this corrects 95,892 free-text matches to 95,877 actual genus matches out of 339,673 inventory records. The French page regenerates on every build, displays municipal French names, supports street/park/species and borough filters entirely in the browser, and compares maple share within each borough's captured inventory.
+
+Each row's count is inventory entries with the same borough, recorded location label and species. The location label takes `Rue` where present, otherwise `NOM_PARC`. It does not establish the type of site or count distinct locations. The number of dated entries and reported year range use only parseable planting years. The consolidated file is not a census of all Montréal trees. The French page and the English page link to each other, with separate canonical URLs and language alternates.
 
 ## Sources and coverage
 
@@ -56,7 +64,7 @@ Contains information licensed under the [Open Government License – Township of
 To expand this walk, add a name, exact inventory label prefix, observation clue and HTTPS reference to `config/langley-clues.json`. Set distance thresholds in `BANDS` in `scripts/langley.py` and regenerate the counts if changing them. Keep the query envelope wider than the largest threshold on every side. Recheck the Township guide and segment before publishing. Run `python3 scripts/langley.py` for the five public query URLs. Save the responses to a temporary directory outside this repository using the printed filenames, then run `python3 scripts/langley.py --input /path/to/responses --date YYYY-MM-DD > /tmp/langley-counts.json` with the actual retrieval date. Compare counts before replacing `config/langley-counts.json`, update the dated examples and regression checks, then build and test below. The monthly city download is unnecessary for a walk-only change. Commit only the aggregate and reviewed source changes and push to main to publish.
 
 
-Edit `config/explorer.json` to change saved searches, source descriptions or related links. Each preset uses a city key, free-text query, title, description and a unique URL slug. Add another city by providing a source reader in `scripts/refresh.py` and matching configuration. The build verifies every saved example against real rows. It writes static HTML and a child sitemap. Searches opened with query parameters point back to the tool’s main canonical URL.
+Edit `config/explorer.json` to change saved searches, source descriptions or related links. Each preset uses a city key, free-text query (or exact genus in the optional `genus` field), title, description and a unique URL slug. The Montréal French edition uses `config/montreal-fr.html`, `scripts/montreal.py` and `web/montreal-fr.mjs`; it rebuilds from the same municipal snapshot. Add another city by providing a source reader in `scripts/refresh.py` and matching configuration. The build verifies every saved example against real rows. It writes static HTML and a child sitemap. Searches opened with query parameters point back to the tool’s main canonical URL.
 
 Run from the repository root:
 

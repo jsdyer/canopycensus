@@ -146,3 +146,28 @@ footer{border-top:1px solid var(--edge);padding:1.4rem 0 3rem}
 .walk-data th:not(:first-child){white-space:nowrap}
 @media(max-width:520px){.walk-data td,.walk-data th{font-size:.8rem;padding:.45rem .2rem}}
 @media print{body:has(.walk-panel) .walk-data,body:has(.walk-panel) main>nav,.walk-panel button{display:none}.walk-grid{grid-template-columns:1fr 1fr}.walk-clue{break-inside:avoid}.walk-map{color:var(--ink)}}
+
+/* Montréal's French explorer shares the existing Canopy Census visual design. */
+.maple-intro{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
+.maple-plate{justify-self:center;width:min(100%,13rem)}
+.maple-plate svg{display:block;width:100%;height:auto}
+#search.montreal-search{grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) auto}
+.language-switch{margin:0 0 .8rem;font-weight:650}
+.record-note{color:var(--text);font-size:.94rem}
+.borough-table th[scope="row"]{font-weight:550;background:transparent}
+.borough-table :is(th,td):not(:first-child){text-align:right}
+@media(max-width:720px){
+  .maple-intro{grid-template-columns:minmax(0,4fr) minmax(0,1fr);gap:.6rem}
+  #search.montreal-search{grid-template-columns:minmax(0,1fr)}
+  #search.montreal-search>label,#search.montreal-search>button{grid-column:1/-1}
+  html[lang="fr-CA"] #records td:nth-child(3)::before{content:"Arrondissement"}
+  html[lang="fr-CA"] #records td:nth-child(4)::before{content:"Arbres recensés"}
+  html[lang="fr-CA"] #records td:nth-child(5)::before{content:"Années de plantation"}
+  .borough-table :is(th,td){padding:.45rem .35rem;font-size:.78rem}
+  .borough-table th:first-child{overflow-wrap:anywhere}
+}
+
+@media(max-width:720px){
+  body:has(.language-switch) #records td:nth-child(3)::before{content:"Borough"}
+  body:has(.language-switch) #records td:nth-child(4)::before{content:"Tree inventory records"}
+}

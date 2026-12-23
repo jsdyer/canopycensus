@@ -15,6 +15,11 @@ def fold(text):
     return ''.join(c for c in normalize('NFKD', text.casefold()) if not combining(c))
 
 
+def genus_matches(scientific, genus):
+    """Use the first botanical-name token, not an arbitrary substring."""
+    return not genus or scientific.strip().split(' ', 1)[0].casefold() == genus.casefold()
+
+
 def example(data, preset):
     entries = []
     query = fold(preset['q']).split()
@@ -29,7 +34,7 @@ def example(data, preset):
         if preset.get('fruit') and flag != preset['fruit']:
             continue
         hay = fold(' '.join([area,street,*species,kind]))
-        if not all(term in hay for term in query):
+        if not genus_matches(species[1], preset.get('genus')) or not all(term in hay for term in query):
             continue
         total += n
         known += k

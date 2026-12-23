@@ -42,9 +42,10 @@
       "slug": "montreal-maple-trees",
       "city": "montreal",
       "area": "",
-      "q": "Acer",
+      "q": "",
       "title": "Where Montréal records its maple trees",
-      "description": "Explore recorded maples in Montréal’s consolidated public-tree inventory by street, park and borough."
+      "description": "Explore recorded maples in Montréal’s consolidated public-tree inventory by street, park and borough.",
+      "genus": "Acer"
     },
     {
       "slug": "halifax-oak-trees",

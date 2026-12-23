@@ -67,6 +67,43 @@ def main():
                 assert saved.locator('#records tr').count()>0
                 assert saved.locator('h1').inner_text()==examples[-1]['title']
                 assert 'Chappelle' in saved.locator('table').last.inner_text()
+                # Montréal saved views share the exact genus filter and provide reciprocal language links.
+                page.goto(url+'results/montreal-maple-trees/')
+                assert page.locator('a[hreflang="fr-CA"]').count()==1
+                assert 'genus=Acer' in page.get_by_role('link',name='Explore all matching records').get_attribute('href')
+                page.get_by_role('link',name='Explore all matching records').click()
+                page.wait_for_function("document.querySelector('#tree-match').textContent.includes('Botanical genus: Acer')")
+                assert 'genus=Acer' in page.url
+                assert page.locator('#records tr').count()
+                page.locator('#reset').click()
+                assert 'genus=Acer' not in page.url
+                for width in (390, 1280):
+                    page.set_viewport_size({'width':width,'height':900})
+                    page.goto(url+'results/montreal-maple-trees/')
+                    page.locator('a[hreflang="fr-CA"]').click()
+                    page.wait_for_function("!document.querySelector('#reset').hidden")
+                    assert page.locator('html').get_attribute('lang')=='fr-CA'
+                    assert page.locator('#records tr').count()==25
+                    assert 'érables recensés' in page.locator('#summary').inner_text()
+                    assert 'Érable argenté' in page.locator('#records tr').first.inner_text()
+                    assert page.locator('#prev').is_disabled()
+                    page.locator('#next').click()
+                    assert '26' in page.locator('#range').inner_text()
+                    page.locator('#prev').click()
+                    page.locator('#extra').select_option('Le Plateau-Mont-Royal')
+                    page.locator('#q').fill('la fontaine')
+                    page.get_by_role('button',name='Rechercher',exact=True).click()
+                    assert 'La Fontaine' in page.locator('#records tr').first.inner_text()
+                    assert page.locator('#records tr').count()>0
+                    page.locator('#q').fill('definitely-no-tree-123')
+                    page.get_by_role('button',name='Rechercher',exact=True).click()
+                    assert page.locator('#records tr').count()==0
+                    assert 'Aucun érable' in page.locator('#fr-status').inner_text()
+                    page.locator('#reset').click()
+                    assert page.locator('#records tr').count()==25
+                    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                    assert page.locator('.borough-table tbody tr').count() > 0
+                    page.screenshot(path=screenshots/f'montreal-fr-{width}.png')
                 for width in (360, 1200):
                     page.set_viewport_size({'width':width,'height':880})
                     page.goto(url)

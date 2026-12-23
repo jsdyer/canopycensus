@@ -21,3 +21,15 @@ test('Edmonton flags use the full neighbourhood denominator and preserve unknown
   assert.equal(match.cells[0].at(-1),'Yes · Apple');
   assert.equal(search(data,'','West','unknown').cells[0].at(-1),'Unreported');
 });
+
+test('exact genus excludes similarly named other trees and retains the French names',()=>{
+  const data={areas:['X'],streets:['Acer Street'],species:[['Maple','Acer saccharum','Érable à sucre'],['Plane','Platanus x acerifolia','Platane de Londres']],
+    rows:[[0,0,0,7,2,1995,2000],[0,0,1,15,0,null,null]]};
+  const fr=search(data,'','X','','','Acer','fr-CA');
+  assert.equal(fr.total,7);
+  assert.equal(fr.base,22);
+  assert.equal(fr.dated,2);
+  assert.equal(fr.cells[0][1],'Érable à sucre');
+  assert.equal(search(data,'Acer','X').total,22);
+  assert.equal(search(data,'acer','X','','','Acer').total,7);
+});

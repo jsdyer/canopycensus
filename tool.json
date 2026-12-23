@@ -48,6 +48,10 @@
       "path": "results/montreal-maple-trees/"
     },
     {
+      "title": "Les érables recensés à Montréal (version française)",
+      "path": "results/montreal-maple-trees/fr/"
+    },
+    {
       "title": "Oak trees in Halifax’s public inventory",
       "path": "results/halifax-oak-trees/"
     },

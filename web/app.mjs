@@ -1,4 +1,4 @@
-import {extraKey, options, search} from './model.mjs?v=species1';
+import {extraKey, options, search} from './model.mjs?v=genus2';
 import {acceptedNames, statusLink, incoming} from './species.mjs';
 
 const byId = id => document.getElementById(id);
@@ -9,7 +9,7 @@ const cached = new Map();
 const params = new URLSearchParams(location.search);
 let index, data, result, offset = 0, requestId = 0;
 const pageSize = 25;
-let names=new Map(), exact='', invalid=false;
+let names=new Map(), exact='', genusFilter='', invalid=false;
 
 function linkFor(name) {
   const href=statusLink(names,city.value,name);
@@ -46,6 +46,7 @@ function paint() {
       message.textContent='No exact inventory match for '+exact+' with these filters. Search again to include other names.';
     }
   }
+  if (genusFilter && !exact) message.textContent='Botanical genus: '+genusFilter+' · Search within this genus or clear filters to browse all trees.';
   byId('summary').textContent = result.summary;
   const rows = result.cells.slice(offset, offset+pageSize).map((cells,i) => {
     const tr = document.createElement('tr');
@@ -72,7 +73,7 @@ function paint() {
 }
 function apply(updateUrl = true) {
   if (!data) return;
-  result = search(data, query.value, extra.value, data.fruits ? fruit.value : '', exact);
+  result = search(data, query.value, extra.value, data.fruits ? fruit.value : '', exact, genusFilter);
   offset = 0;
   paint();
   if (updateUrl) {
@@ -81,6 +82,7 @@ function apply(updateUrl = true) {
     url.searchParams.set('city', city.value);
     if (exact) url.searchParams.set('species',exact);
     else if (query.value.trim()) url.searchParams.set('q',query.value.trim());
+    if (genusFilter) url.searchParams.set('genus',genusFilter);
     if (extra.value) url.searchParams.set(extraKey,extra.value);
     if (data.fruits && fruit.value) url.searchParams.set('fruit',fruit.value);
     history.replaceState(null,'',url);
@@ -118,8 +120,9 @@ async function start() {
   const selected=incoming(params,index.cities);
   exact=selected?.name || '';
   invalid=!!selected?.invalid;
+  genusFilter=!exact && /^[A-Za-z]{2,30}$/.test(params.get('genus')||'') ? params.get('genus') : '';
   byId('botany').hidden=false;
-  const preset = !selected && !params.has('city') && !params.has('q') && !params.has(extraKey);
+  const preset = !selected && !params.has('city') && !params.has('q') && !params.has(extraKey) && !genusFilter;
   query.value = selected ? exact : preset ? defaults.q : params.get('q') || '';
   fruit.value = ['yes','no','unknown'].includes(params.get('fruit')) ? params.get('fruit') : '';
   fruit.addEventListener('change', () => apply());
@@ -130,7 +133,7 @@ async function start() {
   reset.hidden = false;
   reset.addEventListener('click', () => {
     invalid = false;
-    exact = query.value = extra.value = fruit.value = '';
+    genusFilter = exact = query.value = extra.value = fruit.value = '';
     if (data) apply();
     else loadCity('', true);
     query.focus();

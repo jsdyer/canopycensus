@@ -7,6 +7,7 @@ from urllib.parse import urlencode
 from walk import walk_card, walk_sources
 from fruit import neighbourhoods
 from genera import build_comparison
+import montreal
 from view import example, HEADINGS, HEADLINE, SEARCH_TITLE, LEAD, METHOD, FILTER, QUERY, PLACEHOLDER
 
 def load(path):
@@ -76,7 +77,12 @@ def publish(root, stage, page, tool, render):
         view = view.replace('<!--specimens-->', specimen_links(examples, index['cities'], home, path, prefix))
         view = view.replace('<!--content-->', content).replace('<!--sources-->',sources or notes).replace('<!--related-->',related)
         view = view.replace('<!--search-title-->', escape(search_title))
-        view = view.replace('<!--interactive-->', '<script type="module" src="./app.mjs?v=field1"></script>' if script else '')
+        if path == montreal.ENGLISH:
+            alternates = (
+                '<link rel="alternate" hreflang="en-CA" href="https://coolcode.ca'+home+montreal.ENGLISH+'">'
+                '<link rel="alternate" hreflang="fr-CA" href="https://coolcode.ca'+home+montreal.PATH+'">')
+            view = view.replace('</head>', alternates+'</head>')
+        view = view.replace('<!--interactive-->', '<script type="module" src="./app.mjs?v=maple2"></script>' if script else '')
         record = dict(tool, url=home+path, description=description)
         if path:
             if path != 'langley/':
@@ -109,12 +115,26 @@ def publish(root, stage, page, tool, render):
     write('', './', HEADLINE, LEAD, output, SEARCH_TITLE, True)
     write(result_path, '../', 'Saved city results', 'Explore precomputed city results from '+tool['title']+'.', cards, tool['title']+' city results')
     for item in examples:
-        params = {k:item[k] for k in ('city','q','area','fruit') if item.get(k)}
+        params = {k:item[k] for k in ('city','q','area','fruit','genus') if item.get(k)}
         body = '<section class="panel"><h2>What the records show</h2>'+preview(item)+ '<p>'+link(home+'?'+urlencode(params),'Explore all matching records')+'</p></section>'
+        if item['slug'] == 'montreal-maple-trees':
+            body = '<p class="language-switch"><a lang="fr-CA" hreflang="fr-CA" href="'+home+montreal.PATH+'">Version française — Les érables recensés à Montréal</a></p>'+body
+            body = body.replace('>Records</th>', '>Tree inventory records</th>').replace('>Area</th>', '>Borough</th>')
+            body += ('<section class="panel"><h2>How to read these records</h2>'
+                     '<p>Each count is a group of tree inventory entries for the same recorded location, species and borough. Location is the street name, or the park name when the street is missing and a park is supplied. The location labels do not all identify parks.</p>'
+                     '<p>The maple selection uses the botanical genus <i>Acer</i> exactly, rather than a text search. A planting-year range covers only records with a usable recorded year. Coverage is the consolidated inventory, not all trees or all Montréal boroughs.</p></section>')
         if item.get('fruit') == 'yes':
             body += neighbourhoods(load(stage/'data'/(item['city']+'.json')), home)
         body += '<section><h2>More city results</h2>'+cards+'</section>'
         write(result_path+item['slug']+'/', '../../', item['title'], item['description'], body, item['title'])
+    french_template = (root/'config/montreal-fr.html').read_text(encoding='utf-8')
+    french_content = montreal.content(load(stage/'data/montreal.json'),index['cities']['montreal'])
+    french_record = dict(tool, url=home+montreal.PATH, title=montreal.TITLE, description=montreal.DESCRIPTION)
+    french_path = stage/montreal.PATH
+    french_path.mkdir(parents=True,exist_ok=True)
+    (french_path/'index.html').write_text(render(french_template.replace('<!--content-->',french_content),
+                                                   french_record,'../../../'),encoding='utf-8')
+    all_urls.append('https://coolcode.ca'+home+montreal.PATH)
     from xml.etree.ElementTree import Element, SubElement, ElementTree
     walk = load(root/'config/langley-counts.json')
     clues = load(root/'config/langley-clues.json')

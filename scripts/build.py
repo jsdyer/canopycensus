@@ -62,6 +62,10 @@ def render_page(page, tool, asset_prefix):
         "{{VISIT_COUNTER}}": '<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>',
         "{{ISSUE_LINK}}": f'<a href="https://coolcode.ca/report/?tool={slug}" referrerpolicy="no-referrer">Report an issue</a>',
     }
+    if '<html lang="fr-CA">' in page:
+        site_markup["{{COMMITMENTS}}"] = ('<p data-coolcode-commitments><small>Gratuit · Sans compte CoolCode · Sans publicité · '
+                                          '<a href="/about/#our-commitments">Nos engagements (en anglais)</a></small></p>')
+        site_markup["{{ISSUE_LINK}}"] = f'<a href="https://coolcode.ca/report/?tool={slug}" referrerpolicy="no-referrer">Signaler un problème (en anglais)</a>'
     for placeholder, markup in site_markup.items():
         if placeholder not in page:
             raise ValueError(f"Missing template placeholder: {placeholder}")
