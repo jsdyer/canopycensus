@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import re
 from urllib.parse import urlencode
-from streets import street_panel
+from streets import street_panel, maple_change
 from walk import walk_card, walk_sources
 from fruit import neighbourhoods
 from genera import build_comparison
@@ -83,7 +83,7 @@ def publish(root, stage, page, tool, render):
                 '<link rel="alternate" hreflang="en-CA" href="https://coolcode.ca'+home+montreal.ENGLISH+'">'
                 '<link rel="alternate" hreflang="fr-CA" href="https://coolcode.ca'+home+montreal.PATH+'">')
             view = view.replace('</head>', alternates+'</head>')
-        view = view.replace('<!--interactive-->', '<script type="module" src="./app.mjs?v=streets1"></script>' if script else '')
+        view = view.replace('<!--interactive-->', '<script type="module" src="./app.mjs?v=streets2"></script>' if script else '')
         record = dict(tool, url=home+path, description=description)
         if path:
             if path != 'langley/':
@@ -109,6 +109,7 @@ def publish(root, stage, page, tool, render):
                  'Plant Atlas links use the recorded scientific name. A planted tree can grow outside its native range.</p></div>'
                  '<p id="coverage"></p>')
     output = street_panel(load(root/'config/streets.json'), load(stage/'data/vancouver.json'), index['cities']['vancouver'])
+    output += maple_change(load(stage/'data/maple-december-2026.json'))
     output += '<section class="panel">'+controls+preview(first)+'<div id="paging" hidden><button type="button" id="prev">Previous</button><span id="range"></span><button type="button" id="next">Next</button></div></section>'
     output += '<noscript><p>The displayed example is available without JavaScript. Open a saved result for its full source notes.</p></noscript>'
     output += build_comparison(stage, index)

@@ -226,3 +226,8 @@ footer{border-top:1px solid var(--edge);padding:1.4rem 0 3rem}
   .sign-mode button{padding:.4rem .42rem}
   .sign-controls select{padding:.3rem}
 }
+
+#maple-change{margin:-.55rem 0 1.4rem;padding:.85rem 1rem;background:#fff6db;border-left:4px solid #a45118;border-radius:.4rem;scroll-margin-top:1.2rem}
+#maple-change summary{font-weight:700;cursor:pointer;line-height:1.45}
+#maple-change p,#maple-change ul{max-width:68ch;line-height:1.5;margin:.7rem 0 0}
+#maple-change ul{padding-left:1.1rem;font-variant-numeric:tabular-nums}

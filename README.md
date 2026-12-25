@@ -28,6 +28,12 @@ Now [try spruces on Spruce St](https://coolcode.ca/canopycensus/?first=Spruce+St
 
 To reproduce the totals, use the [public trees CSV](https://opendata.vancouver.ca/explore/dataset/public-trees/) and group the address field after stripping the initial civic number as in `scripts/refresh.py`. Match the full remaining street label across all neighbourhoods. For maples, count rows with genus_name equal to Acer. Divide by every row for that address label, including entries such as stumps, then multiply by 100. A bar opens those matching records grouped by species and neighbourhood. The total link opens every group for that street. In Count, bar widths use the larger count as the full scale. In Share, a full bar means 100%. The links preserve the choices and use the latest available snapshot.
 
+### Did Maple St lose a maple?
+
+[Compare two December checks](https://coolcode.ca/canopycensus/#maple-change). Between December 17 and December 25, 2026, Maple St went from 414 to 415 inventory records. The count of maples held at 154. The only group difference was one additional Endeavor Elm entry in Shaughnessy. This cannot date the planting or establish which individual trees changed.
+
+The [saved comparison](web/data/maple-december-2026.json) contains both counts by neighbourhood, common name and scientific name, without civic numbers. The first edition uses the linked December 17 grouped inventory. For the second, the City of Vancouver marked the export modified December 21. The December 25 check verified all 184,468 records against the metadata count and checked unique asset IDs with the existing Vancouver importer. To reproduce another comparison, pass the complete checked export through city_rows and aggregate in scripts/refresh.py. Keep the groups whose normalised address is exactly Maple St. Join both sets on the three labels above, retaining groups present in only one edition. Archive a separate dated file before publishing another result. The scheduled city refresh and its dates are unaffected.
+
 ## Montréal: bilingual maple explorer
 
 [Les érables recensés à Montréal (français)](https://coolcode.ca/canopycensus/results/montreal-maple-trees/fr/) · [English saved result](https://coolcode.ca/canopycensus/results/montreal-maple-trees/)

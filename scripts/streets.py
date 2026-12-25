@@ -61,3 +61,33 @@ def street_panel(config, data, info):
         The city may update the file after the check date.</p>
       </details>
     </section>"""
+
+
+def maple_change(edition):
+    """Recheck the claim against the pinned groups, independent of later city refreshes."""
+    groups = edition['groups']
+    changed = [row for row in groups if row[3] != row[4]]
+    if (changed != [['Shaughnessy', 'Endeavor Elm', 'Ulmus xx', 0, 1]]
+            or len({tuple(row[:3]) for row in groups}) != len(groups)
+            or any(type(n) is not int or n < 0 for row in groups for n in row[3:])):
+        raise ValueError('Review the Maple St groups and the elm comparison')
+    counts = []
+    for i, key, expected in [(3, 'before', 414), (4, 'after', 415)]:
+        total = sum(row[i] for row in groups)
+        maples = sum(row[i] for row in groups if genus_matches(row[2], 'Acer'))
+        if (maples, total) != (154, expected):
+            raise ValueError('Review December Maple St denominators')
+        counts.append(f'<li>{escape(edition[key]["checked"])} · {maples} of {total} records · <strong>{100 * maples / total:.1f}%</strong></li>')
+    return f"""
+    <aside id="maple-change" aria-label="Two December checks on Maple St">
+      <details>
+        <summary>Maple St’s maple share fell from 37.2% to 37.1%. Did it lose a maple?</summary>
+        <p><strong>The maple count stayed at 154.</strong> One group changed between our two checks of Vancouver’s inventory.</p>
+        <ul>{''.join(counts)}</ul>
+        <p>Shaughnessy gained one <strong>Endeavor Elm</strong> record on Maple St. That extra entry raised the total by one. The file can’t tell us when the tree was planted.</p>
+        <p>These two checks are fixed. The street comparison above follows the regular city refreshes.</p>
+        <p><a href="./data/maple-december-2026.json">Compare all {len(groups)} groups</a> ·
+          <a href="https://opendata.vancouver.ca/explore/dataset/public-trees/">City of Vancouver · Public Trees</a> ·
+          <a href="#maple-change">Link to this question</a></p>
+      </details>
+    </aside>"""

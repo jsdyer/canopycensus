@@ -190,3 +190,13 @@ async function start() {
   await loadCity(preset ? defaults[extraKey] : params.get(extraKey), false);
 }
 start().catch(() => {byId('coverage').textContent = 'The interactive data could not load. The saved city results remain available below.';});
+
+function showMapleChange() {
+  const note = document.querySelector('#maple-change details');
+  if (location.hash === '#maple-change' && note) {
+    note.open = true;
+    note.parentElement.scrollIntoView({block:'start'});
+  }
+}
+showMapleChange();
+addEventListener('hashchange', showMapleChange);

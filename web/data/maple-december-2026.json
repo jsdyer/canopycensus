@@ -1,0 +1,970 @@
+{
+  "street": "Maple St",
+  "publisher": "City of Vancouver, Public Trees",
+  "licence": "https://opendata.vancouver.ca/pages/licence/",
+  "before": {
+    "checked": "2026-12-17",
+    "source": "https://github.com/jsdyer/canopycensus/blob/50204c8089a5545f35e38831f25f6111defd0448/web/data/vancouver.json"
+  },
+  "after": {
+    "checked": "2026-12-25",
+    "source": "https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/public-trees/exports/csv?select=asset_id%2Caddress%2Ccommon_name%2Cgenus_name%2Cspecies_name%2Clocal_area&delimiter=%3B",
+    "modified": "2026-12-21T14:51:47+00:00",
+    "records": 184468,
+    "csv_sha256": "1a1030429d0955f58572fcd5cc109674a6b95c6fa7678bc750147c68cd5bedc0"
+  },
+  "fields": [
+    "neighbourhood",
+    "common name",
+    "scientific name",
+    "before",
+    "after"
+  ],
+  "groups": [
+    [
+      "Arbutus Ridge",
+      "Copper Beech",
+      "Fagus sylvatica",
+      1,
+      1
+    ],
+    [
+      "Arbutus Ridge",
+      "Crimean Linden",
+      "Tilia euchlora x",
+      1,
+      1
+    ],
+    [
+      "Arbutus Ridge",
+      "European Beech",
+      "Fagus sylvatica",
+      2,
+      2
+    ],
+    [
+      "Arbutus Ridge",
+      "Purple Beech",
+      "Fagus sylvatica",
+      17,
+      17
+    ],
+    [
+      "Arbutus Ridge",
+      "Tree Lilac",
+      "Syringa reticulata",
+      1,
+      1
+    ],
+    [
+      "Arbutus Ridge",
+      "Tricolor Dogwood",
+      "Cornus florida",
+      2,
+      2
+    ],
+    [
+      "Kerrisdale",
+      "Akebono Flowering Cherry",
+      "Prunus x yedoensis",
+      1,
+      1
+    ],
+    [
+      "Kerrisdale",
+      "American Elm",
+      "Ulmus americana",
+      1,
+      1
+    ],
+    [
+      "Kerrisdale",
+      "American Sweetgum",
+      "Liquidambar styraciflua",
+      2,
+      2
+    ],
+    [
+      "Kerrisdale",
+      "Armstrong Red Maple",
+      "Acer freemanii x",
+      3,
+      3
+    ],
+    [
+      "Kerrisdale",
+      "Autumn Flame Red Maple",
+      "Acer rubrum",
+      15,
+      15
+    ],
+    [
+      "Kerrisdale",
+      "Bigleaf Maple",
+      "Acer macrophyllum",
+      1,
+      1
+    ],
+    [
+      "Kerrisdale",
+      "Black Locust",
+      "Robinia pseudoacacia",
+      2,
+      2
+    ],
+    [
+      "Kerrisdale",
+      "Common Apple",
+      "Malus pumila",
+      3,
+      3
+    ],
+    [
+      "Kerrisdale",
+      "Common Horsechestnut",
+      "Aesculus hippocastanum",
+      1,
+      1
+    ],
+    [
+      "Kerrisdale",
+      "Douglas Fir",
+      "Pseudotsuga menziesii",
+      1,
+      1
+    ],
+    [
+      "Kerrisdale",
+      "Eddies White Wonder Dogwood",
+      "Cornus xx",
+      2,
+      2
+    ],
+    [
+      "Kerrisdale",
+      "Emerald Queen Norway Maple",
+      "Acer platanoides",
+      1,
+      1
+    ],
+    [
+      "Kerrisdale",
+      "English Hawthorn",
+      "Crataegus oxyacantha",
+      1,
+      1
+    ],
+    [
+      "Kerrisdale",
+      "European Ash",
+      "Fraxinus excelsior",
+      2,
+      2
+    ],
+    [
+      "Kerrisdale",
+      "European White Birch",
+      "Betula pendula",
+      6,
+      6
+    ],
+    [
+      "Kerrisdale",
+      "Globehead Norway Maple",
+      "Acer platanoides",
+      1,
+      1
+    ],
+    [
+      "Kerrisdale",
+      "Hedge Maple",
+      "Acer campestre",
+      5,
+      5
+    ],
+    [
+      "Kerrisdale",
+      "Japanese Snowbell",
+      "Styrax japonicus",
+      3,
+      3
+    ],
+    [
+      "Kerrisdale",
+      "Kobus Magnolia",
+      "Magnolia kobus",
+      20,
+      20
+    ],
+    [
+      "Kerrisdale",
+      "Kwanzan Flowering Cherry",
+      "Prunus serrulata",
+      2,
+      2
+    ],
+    [
+      "Kerrisdale",
+      "Magnolia ‘Galaxy’",
+      "Magnolia xx",
+      1,
+      1
+    ],
+    [
+      "Kerrisdale",
+      "Northwood Red Maple",
+      "Acer rubrum",
+      1,
+      1
+    ],
+    [
+      "Kerrisdale",
+      "Norway Maple",
+      "Acer platanoides",
+      36,
+      36
+    ],
+    [
+      "Kerrisdale",
+      "October Glory Red Maple",
+      "Acer rubrum",
+      2,
+      2
+    ],
+    [
+      "Kerrisdale",
+      "Pacific Sunset Maple",
+      "Acer truncatum",
+      2,
+      2
+    ],
+    [
+      "Kerrisdale",
+      "Paper Birch",
+      "Betula papyrifera",
+      2,
+      2
+    ],
+    [
+      "Kerrisdale",
+      "Paperbark Maple",
+      "Acer griseum",
+      1,
+      1
+    ],
+    [
+      "Kerrisdale",
+      "Persian Ironwood",
+      "Parrotia persica",
+      1,
+      1
+    ],
+    [
+      "Kerrisdale",
+      "Pin Oak",
+      "Quercus palustris",
+      3,
+      3
+    ],
+    [
+      "Kerrisdale",
+      "Pissard Plum",
+      "Prunus cerasifera",
+      6,
+      6
+    ],
+    [
+      "Kerrisdale",
+      "Prairie Fire Crabapple",
+      "Malus xx",
+      1,
+      1
+    ],
+    [
+      "Kerrisdale",
+      "Princeton Gold Maple",
+      "Acer platanoides",
+      1,
+      1
+    ],
+    [
+      "Kerrisdale",
+      "Purple Leaf Sycamore Maple",
+      "Acer pseudoplatanus",
+      2,
+      2
+    ],
+    [
+      "Kerrisdale",
+      "Pyramidal European Hornbeam",
+      "Carpinus betulus",
+      3,
+      3
+    ],
+    [
+      "Kerrisdale",
+      "Red Maple",
+      "Acer rubrum",
+      1,
+      1
+    ],
+    [
+      "Kerrisdale",
+      "Redbud Crabapple",
+      "Malus zumi",
+      4,
+      4
+    ],
+    [
+      "Kerrisdale",
+      "Rose Of Sharon",
+      "Hibiscus syriacus",
+      2,
+      2
+    ],
+    [
+      "Kerrisdale",
+      "Royal Red Norway Maple",
+      "Acer platanoides",
+      1,
+      1
+    ],
+    [
+      "Kerrisdale",
+      "Sawtooth Oak",
+      "Quercus acutissima",
+      4,
+      4
+    ],
+    [
+      "Kerrisdale",
+      "Scarlet Oak",
+      "Quercus coccinea",
+      2,
+      2
+    ],
+    [
+      "Kerrisdale",
+      "Schwedler Norway Maple",
+      "Acer platanoides",
+      1,
+      1
+    ],
+    [
+      "Kerrisdale",
+      "Shirofugen Cherry",
+      "Prunus serrulata",
+      1,
+      1
+    ],
+    [
+      "Kerrisdale",
+      "Silver Maple",
+      "Acer saccharinum",
+      1,
+      1
+    ],
+    [
+      "Kerrisdale",
+      "Silver Variegated Norway Maple",
+      "Acer platanoides",
+      2,
+      2
+    ],
+    [
+      "Kerrisdale",
+      "Sugar Maple",
+      "Acer saccharum",
+      2,
+      2
+    ],
+    [
+      "Kerrisdale",
+      "Western Red Cedar",
+      "Thuja plicata",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Akebono Flowering Cherry",
+      "Prunus x yedoensis",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "American Elm",
+      "Ulmus americana",
+      3,
+      3
+    ],
+    [
+      "Kitsilano",
+      "Apple Species",
+      "Malus species",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Armstrong Red Maple",
+      "Acer freemanii x",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Ash Species",
+      "Fraxinus species",
+      4,
+      4
+    ],
+    [
+      "Kitsilano",
+      "Autumn Blaze Red Maple",
+      "Acer freemanii x",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Basswood",
+      "Tilia americana",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Black Locust",
+      "Robinia pseudoacacia",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Bloodgood Plane Tree",
+      "Platanus acerifolia x",
+      5,
+      5
+    ],
+    [
+      "Kitsilano",
+      "Bowhall Red Maple",
+      "Acer rubrum",
+      2,
+      2
+    ],
+    [
+      "Kitsilano",
+      "Cascara",
+      "Rhamnus purshiana",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Chinese Magnolia",
+      "Magnolia officinalis",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Crimson King Norway Maple",
+      "Acer platanoides",
+      2,
+      2
+    ],
+    [
+      "Kitsilano",
+      "Cutleaf Silver Maple",
+      "Acer saccharinum",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Deodar Cedar",
+      "Cedrus deodara",
+      4,
+      4
+    ],
+    [
+      "Kitsilano",
+      "Emerald Queen Norway Maple",
+      "Acer platanoides",
+      3,
+      3
+    ],
+    [
+      "Kitsilano",
+      "English Holly",
+      "Ilex aquifolium",
+      2,
+      2
+    ],
+    [
+      "Kitsilano",
+      "European Ash",
+      "Fraxinus excelsior",
+      3,
+      3
+    ],
+    [
+      "Kitsilano",
+      "European White Birch",
+      "Betula pendula",
+      2,
+      2
+    ],
+    [
+      "Kitsilano",
+      "Freeman'S S.S. Maple",
+      "Acer freemanii x",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Green Column Black Maple",
+      "Acer nigrum",
+      3,
+      3
+    ],
+    [
+      "Kitsilano",
+      "Hedge Maple",
+      "Acer campestre",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Japanese Flowering Cherry",
+      "Prunus serrulata",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Japanese Maple",
+      "Acer palmatum",
+      2,
+      2
+    ],
+    [
+      "Kitsilano",
+      "Kobus Magnolia",
+      "Magnolia kobus",
+      13,
+      13
+    ],
+    [
+      "Kitsilano",
+      "Kwanzan Flowering Cherry",
+      "Prunus serrulata",
+      10,
+      10
+    ],
+    [
+      "Kitsilano",
+      "London Plane Tree",
+      "Platanus acerifolia x",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Magnolia ‘Galaxy’",
+      "Magnolia xx",
+      4,
+      4
+    ],
+    [
+      "Kitsilano",
+      "Magnolia ‘Yellow Bird’",
+      "Magnolia xx",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Norway Maple",
+      "Acer platanoides",
+      13,
+      13
+    ],
+    [
+      "Kitsilano",
+      "Norway Spruce",
+      "Picea abies",
+      2,
+      2
+    ],
+    [
+      "Kitsilano",
+      "October Glory Red Maple",
+      "Acer rubrum",
+      4,
+      4
+    ],
+    [
+      "Kitsilano",
+      "Osakazuki Japanese Maple",
+      "Acer palmatum",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Patmore Ash",
+      "Fraxinus pennsylvanica",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Pink Perfection Cherry",
+      "Prunus serrulata",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Pissard Plum",
+      "Prunus cerasifera",
+      5,
+      5
+    ],
+    [
+      "Kitsilano",
+      "Planting Site",
+      "Planting site",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Purple Beech",
+      "Fagus sylvatica",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Queen Elizabeth Maple",
+      "Acer campestre",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Rancho Sargent Cherry",
+      "Prunus sargentii",
+      2,
+      2
+    ],
+    [
+      "Kitsilano",
+      "Red Maple",
+      "Acer rubrum",
+      5,
+      5
+    ],
+    [
+      "Kitsilano",
+      "Red Sunset Red Maple",
+      "Acer rubrum",
+      3,
+      3
+    ],
+    [
+      "Kitsilano",
+      "Rugged Ridge Miyabe Maple",
+      "Acer miyabei",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Sawtooth Oak",
+      "Quercus acutissima",
+      4,
+      4
+    ],
+    [
+      "Kitsilano",
+      "Seiboldi Cherry",
+      "Prunus serrulata",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Sitka Spruce",
+      "Picea sitchensis",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Sycamore Maple",
+      "Acer pseudoplatanus",
+      4,
+      4
+    ],
+    [
+      "Kitsilano",
+      "Thornless Honeylocust",
+      "Gleditsia triacanthos",
+      3,
+      3
+    ],
+    [
+      "Kitsilano",
+      "Western Hemlock",
+      "Tsuga heterophylla",
+      1,
+      1
+    ],
+    [
+      "Kitsilano",
+      "Wier Cutleaf Silver Maple",
+      "Acer saccharinum",
+      1,
+      1
+    ],
+    [
+      "Shaughnessy",
+      "Akebono Flowering Cherry",
+      "Prunus x yedoensis",
+      8,
+      8
+    ],
+    [
+      "Shaughnessy",
+      "American Chestnut",
+      "Castanea dentata",
+      1,
+      1
+    ],
+    [
+      "Shaughnessy",
+      "American Elm",
+      "Ulmus americana",
+      3,
+      3
+    ],
+    [
+      "Shaughnessy",
+      "American Mountain Ash",
+      "Sorbus americana",
+      2,
+      2
+    ],
+    [
+      "Shaughnessy",
+      "Apple Serviceberry",
+      "Amelanchier grandiflora x",
+      3,
+      3
+    ],
+    [
+      "Shaughnessy",
+      "Bigleaf Maple",
+      "Acer macrophyllum",
+      4,
+      4
+    ],
+    [
+      "Shaughnessy",
+      "Bowhall Red Maple",
+      "Acer rubrum",
+      1,
+      1
+    ],
+    [
+      "Shaughnessy",
+      "Brandon Elm",
+      "Ulmus americana",
+      2,
+      2
+    ],
+    [
+      "Shaughnessy",
+      "Cherry, Plum Or Peach Species",
+      "Prunus species",
+      1,
+      1
+    ],
+    [
+      "Shaughnessy",
+      "Columnar Norway Maple",
+      "Acer platanoides",
+      3,
+      3
+    ],
+    [
+      "Shaughnessy",
+      "Common Horsechestnut",
+      "Aesculus hippocastanum",
+      3,
+      3
+    ],
+    [
+      "Shaughnessy",
+      "Endeavor Elm",
+      "Ulmus xx",
+      0,
+      1
+    ],
+    [
+      "Shaughnessy",
+      "European Mountain Ash",
+      "Sorbus aucuparia",
+      1,
+      1
+    ],
+    [
+      "Shaughnessy",
+      "Globehead Norway Maple",
+      "Acer platanoides",
+      1,
+      1
+    ],
+    [
+      "Shaughnessy",
+      "Japanese Flowering Crabapple",
+      "Malus floribunda",
+      1,
+      1
+    ],
+    [
+      "Shaughnessy",
+      "Katsura Tree",
+      "Cercidiphyllum japonicum",
+      2,
+      2
+    ],
+    [
+      "Shaughnessy",
+      "Kobus Magnolia",
+      "Magnolia kobus",
+      3,
+      3
+    ],
+    [
+      "Shaughnessy",
+      "Kwanzan Flowering Cherry",
+      "Prunus serrulata",
+      11,
+      11
+    ],
+    [
+      "Shaughnessy",
+      "Maple Species",
+      "Acer species",
+      1,
+      1
+    ],
+    [
+      "Shaughnessy",
+      "Night Purple Leaf Plum",
+      "Prunus cerasifera",
+      10,
+      10
+    ],
+    [
+      "Shaughnessy",
+      "Northwood Red Maple",
+      "Acer rubrum",
+      1,
+      1
+    ],
+    [
+      "Shaughnessy",
+      "October Glory Red Maple",
+      "Acer rubrum",
+      2,
+      2
+    ],
+    [
+      "Shaughnessy",
+      "Pacific Sunset Maple",
+      "Acer truncatum",
+      5,
+      5
+    ],
+    [
+      "Shaughnessy",
+      "Persian Ironwood",
+      "Parrotia persica",
+      2,
+      2
+    ],
+    [
+      "Shaughnessy",
+      "Pissard Plum",
+      "Prunus cerasifera",
+      13,
+      13
+    ],
+    [
+      "Shaughnessy",
+      "Red Maple",
+      "Acer rubrum",
+      1,
+      1
+    ],
+    [
+      "Shaughnessy",
+      "Redbud Crabapple",
+      "Malus zumi",
+      2,
+      2
+    ],
+    [
+      "Shaughnessy",
+      "Ruby Red Horsechestnut",
+      "Aesculus carnea x",
+      1,
+      1
+    ],
+    [
+      "Shaughnessy",
+      "Scots Elm",
+      "Ulmus glabra",
+      1,
+      1
+    ],
+    [
+      "Shaughnessy",
+      "Siberian Elm",
+      "Ulmus pumila",
+      2,
+      2
+    ],
+    [
+      "Shaughnessy",
+      "Sycamore Maple",
+      "Acer pseudoplatanus",
+      6,
+      6
+    ],
+    [
+      "Shaughnessy",
+      "Weeping Cutleaf Birch",
+      "Betula pendula",
+      3,
+      3
+    ],
+    [
+      "Shaughnessy",
+      "Worplesdon Sweetgum",
+      "Liquidambar styraciflua",
+      1,
+      1
+    ]
+  ]
+}

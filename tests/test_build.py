@@ -9,6 +9,19 @@ from build import ROOT, build, metadata
 from montreal import PATH, maple_groups, number
 
 class BuildTests(unittest.TestCase):
+    def test_december_maples_keep_the_two_dated_totals_and_unchanged_count(self):
+        from streets import maple_change
+        saved=json.loads((ROOT/'web/data/maple-december-2026.json').read_text())
+        html=maple_change(saved)
+        self.assertIn('154 of 414 records',html)
+        self.assertIn('154 of 415 records',html)
+        self.assertIn('Endeavor Elm',html)
+        saved['groups'].reverse()
+        self.assertEqual(maple_change(saved),html)
+        saved['groups'][0][4]+=1
+        with self.assertRaises(ValueError):
+            maple_change(saved)
+
     def test_saved_results_have_canonical_sources_and_real_rows(self):
         build()
         examples=json.loads((ROOT/'config/explorer.json').read_text())['examples']

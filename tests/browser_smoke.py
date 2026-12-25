@@ -19,6 +19,11 @@ def street_checks(page, url, screenshots):
         return sum(n for g,n in rows if g==genus), sum(n for g,n in rows)
     for width in (320, 1280):
         page.set_viewport_size({'width':width, 'height':900})
+        page.goto(url+'#maple-change')
+        page.wait_for_selector('#maple-change details[open]')
+        assert 'Endeavor Elm' in page.inner_text('#maple-change')
+        assert '154 of 415' in page.inner_text('#maple-change')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         page.goto(url+'#streets')
         page.wait_for_selector('#sign-game')
         records = [counts(street, 'Acer') for street in ['Maple St','Oak St']]
