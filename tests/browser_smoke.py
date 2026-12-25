@@ -11,6 +11,47 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def street_checks(page, url, screenshots):
+    data = json.loads((ROOT/'web/data/vancouver.json').read_text())
+    def counts(label, genus):
+        rows = [(data['species'][t][1].split(' ')[0], n) for _,s,t,n,*_ in data['rows']
+                if data['streets'][s]==label]
+        return sum(n for g,n in rows if g==genus), sum(n for g,n in rows)
+    for width in (320, 1280):
+        page.set_viewport_size({'width':width, 'height':900})
+        page.goto(url+'#streets')
+        page.wait_for_selector('#sign-game')
+        records = [counts(street, 'Acer') for street in ['Maple St','Oak St']]
+        assert page.locator('.sign-result strong').all_text_contents()==[f'{n:,}' for n,_ in records]
+        assert 'opendata.vancouver.ca' in page.locator('.sign-notes a').get_attribute('href')
+        page.click('#street-share')
+        assert 'measure=share' in page.url
+        assert page.locator('.sign-result strong').all_text_contents()==[f'{100*n/t:.1f}%' for n,t in records]
+        page.locator('#streets').screenshot(animations='disabled', path=screenshots/f'streets-{width}.png')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.click('#next-sign')
+        assert page.locator('.sign').last.input_value()=='Spruce St'
+        page.select_option('#street-genus','Picea')
+        page.click('#street-count')
+        page.reload()
+        page.wait_for_selector('#sign-game')
+        n,total=counts('Spruce St','Picea')
+        assert page.locator('.sign-result strong').last.inner_text()==f'{n:,}'
+        page.locator('.sign-result').last.click()
+        page.wait_for_selector('#tree-match a')
+        assert 'street=Spruce+St' in page.url and 'genus=Picea' in page.url
+        assert f'{n:,} matching' in page.inner_text('#summary')
+        assert f'of {total:,} records in Spruce St' in page.inner_text('#summary')
+        page.click('#tree-match a')
+        page.locator('.all-street').last.click()
+        page.wait_for_selector('#tree-match a')
+        assert f'{total:,} matching' in page.inner_text('#summary')
+        assert page.locator('#records td:first-child').first.inner_text()=='Spruce St'
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.click('#reset')
+        assert 'street=' not in page.url and page.locator('#tree-match').inner_text()==''
+
+
 def main():
     name = json.loads((ROOT/'tool.json').read_text())['id']
     examples = json.loads((ROOT/'config/explorer.json').read_text())['examples']
@@ -27,6 +68,8 @@ def main():
                 page = browser.new_page(viewport={'width':1280,'height':950})
                 errors = []
                 page.on('pageerror',lambda error: errors.append(str(error)))
+                street_checks(page, url, screenshots)
+                page.set_viewport_size({'width':1280,'height':950})
                 page.goto(url)
                 page.wait_for_function("document.querySelector('#extra').options.length > 1")
                 assert page.locator('#records tr').count()

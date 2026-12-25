@@ -1,0 +1,21 @@
+{
+  "trees": {
+    "Acer": "Maples",
+    "Picea": "Spruces",
+    "Quercus": "Oaks",
+    "Taxus": "Yews",
+    "Betula": "Birches",
+    "Fraxinus": "Ashes",
+    "Ulmus": "Elms",
+    "Pinus": "Pines",
+    "Salix": "Willows"
+  },
+  "pairs": [
+    ["Maple St", "Oak St", "Acer"],
+    ["Maple St", "Spruce St", "Acer"],
+    ["Spruce St", "Maple St", "Picea"],
+    ["Yew St", "Oak St", "Taxus"],
+    ["Birch St", "Ash St", "Betula"],
+    ["Elm St", "W 13Th Av", "Ulmus"]
+  ]
+}

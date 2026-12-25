@@ -1,4 +1,5 @@
-import {extraKey, options, search} from './model.mjs?v=genus2';
+import {setupStreets} from './streets.mjs';
+import {extraKey, options, search} from './model.mjs?v=streets1';
 import {acceptedNames, statusLink, incoming} from './species.mjs';
 
 const byId = id => document.getElementById(id);
@@ -7,6 +8,7 @@ const city = byId('city'), query = byId('q'), extra = byId('extra');
 const fruit = byId('fruit-filter');
 const cached = new Map();
 const params = new URLSearchParams(location.search);
+let streetOnly='', streetsReady=false;
 let index, data, result, offset = 0, requestId = 0;
 const pageSize = 25;
 let names=new Map(), exact='', genusFilter='', invalid=false;
@@ -47,6 +49,12 @@ function paint() {
     }
   }
   if (genusFilter && !exact) message.textContent='Botanical genus: '+genusFilter+' · Search within this genus or clear filters to browse all trees.';
+  if (streetOnly) {
+    const link = document.createElement('a');
+    link.href = '#streets';
+    link.textContent = 'Back to street signs';
+    message.replaceChildren('Exact street · '+streetOnly+(genusFilter ? ' · '+genusFilter : '')+' · ', link, '. Clear filters for a new search.');
+  }
   byId('summary').textContent = result.summary;
   const rows = result.cells.slice(offset, offset+pageSize).map((cells,i) => {
     const tr = document.createElement('tr');
@@ -73,15 +81,19 @@ function paint() {
 }
 function apply(updateUrl = true) {
   if (!data) return;
-  result = search(data, query.value, extra.value, data.fruits ? fruit.value : '', exact, genusFilter);
+  result = search(data, query.value, extra.value, data.fruits ? fruit.value : '', exact, genusFilter, 'en-CA', streetOnly);
   offset = 0;
   paint();
   if (updateUrl) {
     const url = new URL(location.href);
-    url.search = '';
+    const previous = url.searchParams;
+    const selection = [...previous].filter(([key])=>['first','second','tree','measure'].includes(key));
+    url.search = city.value==='vancouver' ? new URLSearchParams(selection) : '';
+    if (url.hash==='#streets') url.hash='#search';
     url.searchParams.set('city', city.value);
     if (exact) url.searchParams.set('species',exact);
     else if (query.value.trim()) url.searchParams.set('q',query.value.trim());
+    if (streetOnly) url.searchParams.set('street',streetOnly);
     if (genusFilter) url.searchParams.set('genus',genusFilter);
     if (extra.value) url.searchParams.set(extraKey,extra.value);
     if (data.fruits && fruit.value) url.searchParams.set('fruit',fruit.value);
@@ -91,6 +103,9 @@ function apply(updateUrl = true) {
 async function loadCity(selected, updateUrl) {
   const sequence = ++requestId, name = city.value;
   data = null;
+  const streets = byId('streets');
+  const visibilityChanged = streets.hidden !== (name!=='vancouver');
+  streets.hidden = name!=='vancouver';
   byId('tree-match').replaceChildren();
   byId('coverage').textContent = 'Loading '+index.cities[name].name+'…';
   byId('records').replaceChildren();
@@ -108,6 +123,11 @@ async function loadCity(selected, updateUrl) {
     const source = index.cities[name];
     byId('coverage').textContent = source.scope+(source.source_updated_at ? ' City data updated '+source.source_updated_at.slice(0,10)+' UTC.' : '')+' Checked '+(source.checked_at || index.checked_at)+'.'+(source.first ? ' Available '+source.first+' to '+source.last+'.' : '');
     apply(updateUrl);
+    if (name==='vancouver' && !streetsReady) {
+      setupStreets(loaded,params);
+      streetsReady = true;
+    }
+    if (updateUrl ? visibilityChanged : location.hash==='#search') form.scrollIntoView();
   } catch {
     if (requestId === sequence) byId('coverage').textContent = 'This snapshot could not load. Search again to retry or open a saved city result below.';
   }
@@ -121,19 +141,20 @@ async function start() {
   exact=selected?.name || '';
   invalid=!!selected?.invalid;
   genusFilter=!exact && /^[A-Za-z]{2,30}$/.test(params.get('genus')||'') ? params.get('genus') : '';
+  if (city.value==='vancouver' && !selected) streetOnly = params.get('street') || '';
   byId('botany').hidden=false;
-  const preset = !selected && !params.has('city') && !params.has('q') && !params.has(extraKey) && !genusFilter;
+  const preset = !streetOnly && !selected && !params.has('city') && !params.has('q') && !params.has(extraKey) && !genusFilter;
   query.value = selected ? exact : preset ? defaults.q : params.get('q') || '';
   fruit.value = ['yes','no','unknown'].includes(params.get('fruit')) ? params.get('fruit') : '';
   fruit.addEventListener('change', () => apply());
-  city.addEventListener('change', () => {invalid=false;query.value=exact;fruit.value='';loadCity('', true);});
+  city.addEventListener('change', () => {invalid=false;streetOnly='';query.value=exact;fruit.value='';loadCity('', true);});
   extra.addEventListener('change',() => apply());
   form.addEventListener('submit',event => {event.preventDefault(); exact='';invalid=false; if (data) apply(); else loadCity('',true);});
   const reset = byId('reset');
   reset.hidden = false;
   reset.addEventListener('click', () => {
     invalid = false;
-    genusFilter = exact = query.value = extra.value = fruit.value = '';
+    streetOnly = genusFilter = exact = query.value = extra.value = fruit.value = '';
     if (data) apply();
     else loadCity('', true);
     query.focus();

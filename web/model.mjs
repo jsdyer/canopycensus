@@ -8,7 +8,7 @@ export const extraKey = 'area';
 export function genusMatches(scientific, genus) {
   return !genus || String(scientific).trim().split(/\s+/,1)[0].toLowerCase() === genus.toLowerCase();
 }
-export function search(data, query, area, fruit = '', exact = '', genus = '', locale = 'en-CA') {
+export function search(data, query, area, fruit = '', exact = '', genus = '', locale = 'en-CA', streetOnly = '') {
   const french = locale === 'fr-CA';
   const fmt = num => num.toLocaleString(locale);
   const translate = value => french ? ({'Area unreported':'Arrondissement non renseigné','Street unreported':'Lieu non renseigné','Unspecified tree':'Arbre non précisé'})[value] || value : value;
@@ -17,7 +17,7 @@ export function search(data, query, area, fruit = '', exact = '', genus = '', lo
   let base = 0, total = 0, dated = 0;
   for (const [a, s, t, n, k, lo, hi, f] of data.rows) {
     const district = data.areas[a], street = data.streets[s], species = data.species[t];
-    if (area && district !== area) continue;
+    if (area && district !== area || streetOnly && street !== streetOnly) continue;
     base += n;
     const [flag, kind] = data.fruits?.[f] || ['', ''];
     if (fruit && flag !== fruit) continue;
@@ -33,8 +33,9 @@ export function search(data, query, area, fruit = '', exact = '', genus = '', lo
   matches.sort((a,b) => b.n-a.n || a.cells[0].localeCompare(b.cells[0]) || a.cells[1].localeCompare(b.cells[1]));
   const share = base ? 100 * total / base : 0;
   const percent = share.toLocaleString(locale,{minimumFractionDigits:1,maximumFractionDigits:1});
+  const place = [streetOnly, area].filter(Boolean).join(', ') || 'this city inventory';
   const summary = french
     ? fmt(total)+' érables recensés ('+percent+' % des '+fmt(base)+' fiches de '+(area?'l’arrondissement sélectionné':'l’inventaire consolidé')+'). '+fmt(dated)+' fiches comportent une année de plantation exploitable.'
-    : fmt(total)+' matching inventory records ('+percent+'% of '+fmt(base)+' records in '+(area || 'this city inventory')+').'+(data.fruits ? ' '+fmt(dated)+' matching records have a reported planting date through the snapshot check.' : '');
+    : fmt(total)+' matching inventory records ('+percent+'% of '+fmt(base)+' records in '+place+').'+(data.fruits ? ' '+fmt(dated)+' matching records have a reported planting date through the snapshot check.' : '');
   return {total, base, dated, botanical: matches.map(x=>x.botanical), cells: matches.map(x => x.cells), summary};
 }

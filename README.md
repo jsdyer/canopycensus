@@ -5,12 +5,28 @@ Search municipal inventories by street, park, common name or scientific name. Ea
 [Open the explorer](https://coolcode.ca/canopycensus/) · [Saved results](https://coolcode.ca/canopycensus/results/)
 
 <!-- coolcode:guide -->
-Start with the Kwanzan cherries in Dunbar-Southlands, then change the city, neighbourhood or species. English, French and scientific names are searchable when the city supplies them. The Montréal maple explorer has an interactive French edition with borough comparisons; its maple filter uses the exact botanical genus Acer, not a text substring. In Edmonton, choose the city’s edible-fruit flag to compare neighbourhoods, then search a recorded fruit type or species. Choose a botanical genus to compare its share of each city’s captured inventory. The record count uses the selected inventory or neighbourhood as its denominator. Planting-year ranges include only valid recorded years.
+Which has more maples in Vancouver, Maple St or Oak St? Switch from Count to Share to see the answer flip. Try Spruce St, then switch from maples to spruces. Select a bar to see the matching records.
+
+Search for Kwanzan cherries in Dunbar-Southlands, then change the city, neighbourhood or species. English, French and scientific names are searchable when the city supplies them. The Montréal maple explorer has an interactive French edition with borough comparisons; its maple filter uses the exact botanical genus Acer, not a text substring. In Edmonton, choose the city’s edible-fruit flag to compare neighbourhoods, then search a recorded fruit type or species. Choose a botanical genus to compare its share of each city’s captured inventory. The record count uses the selected inventory or neighbourhood as its denominator. Planting-year ranges include only valid recorded years.
 
 Use Check provincial status on a matched species to open the botanical record in Plant Atlas. Try Halifax red maple to see how a species can have different records for each variety.
 
 In Fort Langley, open the printable Fort to Fort tree hunt. Try the pine and spruce clues, then narrow the distance from the mapped trail to see how many Township inventory records remain. Look only from signed public paths and respect closures.
 <!-- /coolcode:guide -->
+
+## Vancouver street signs
+
+[Compare Maple St and Oak St](https://coolcode.ca/canopycensus/#streets). In the City of Vancouver inventory checked December 17, 2026, **Oak St had more than twice as many maple records as Maple St**. Switch to [Share](https://coolcode.ca/canopycensus/?first=Maple+St&second=Oak+St&tree=Acer&measure=share#streets) and Maple St comes out ahead. One reason the two questions give different answers is that Oak St has more than six times as many inventory records.
+
+| Exact street label | Maple records | All records | Maple share |
+| --- | ---: | ---: | ---: |
+| Maple St | 154 | 414 | 37.2% |
+| Oak St | 366 | 2,609 | 14.0% |
+| Spruce St | 59 | 82 | 72.0% |
+
+Now [try spruces on Spruce St](https://coolcode.ca/canopycensus/?first=Spruce+St&second=Maple+St&tree=Picea&measure=count#streets). The same snapshot has zero recorded matches there for the genus *Picea*. That tells us only what the inventory lists. Private trees and the reasons for naming streets are outside its scope.
+
+To reproduce the totals, use the [public trees CSV](https://opendata.vancouver.ca/explore/dataset/public-trees/) and group the address field after stripping the initial civic number as in `scripts/refresh.py`. Match the full remaining street label across all neighbourhoods. For maples, count rows with genus_name equal to Acer. Divide by every row for that address label, including entries such as stumps, then multiply by 100. A bar opens those matching records grouped by species and neighbourhood. The total link opens every group for that street. In Count, bar widths use the larger count as the full scale. In Share, a full bar means 100%. The links preserve the choices and use the latest available snapshot.
 
 ## Montréal: bilingual maple explorer
 
@@ -60,6 +76,8 @@ On December 18, 2026 the [Township Tree Inventory](https://services5.arcgis.com/
 Contains information licensed under the [Open Government License – Township of Langley](https://www.tol.ca/connect/freedom-of-information-and-data-use/open-data-licence).
 
 ## Expand or customize
+
+For Vancouver, edit `config/streets.json` to add a genus with its plain-language plural or a new pair of exact street labels and a genus. The first pair provides the opening comparison. The build validates the starter pairs against the captured street list. All reported labels are available in the two sign menus. Run the build, tests and browser checks below, review the two counts and shares, and commit the configuration and any revised notes to main. No fresh download is needed for a new pairing.
 
 To expand this walk, add a name, exact inventory label prefix, observation clue and HTTPS reference to `config/langley-clues.json`. Set distance thresholds in `BANDS` in `scripts/langley.py` and regenerate the counts if changing them. Keep the query envelope wider than the largest threshold on every side. Recheck the Township guide and segment before publishing. Run `python3 scripts/langley.py` for the five public query URLs. Save the responses to a temporary directory outside this repository using the printed filenames, then run `python3 scripts/langley.py --input /path/to/responses --date YYYY-MM-DD > /tmp/langley-counts.json` with the actual retrieval date. Compare counts before replacing `config/langley-counts.json`, update the dated examples and regression checks, then build and test below. The monthly city download is unnecessary for a walk-only change. Commit only the aggregate and reviewed source changes and push to main to publish.
 
